@@ -131,17 +131,29 @@ Figure&nbsp;1: Chief-Deputy formation flight geometry. <em>Diagram generated wit
 </section>
 <section id="coordinate-geometry" class="level2">
 <h2 class="anchored" data-anchor-id="coordinate-geometry">Coordinate Geometry</h2>
-<p>While <a href="#eq-lincov" class="quarto-xref">Equation&nbsp;1</a> stays the same, the STM <span class="math inline">\(\mathbf{\Phi}\)</span> changes depending on the state representation we choose — as well as its ability to accurately capture the nonlinear dynamics present in orbit. As mentioned above, we will take two different state representations: a RIC framework using CW equations and an orbital parameterization using ROEs.</p>
+<p>While <a href="#eq-lincov" class="quarto-xref">Equation&nbsp;1</a> stays the same, the STM <span class="math inline">\(\mathbf{\Phi}\)</span> changes depending on the state representation we choose — as well as its ability to accurately capture the nonlinear dynamics present in orbit. As mentioned above, we will take two different state representations: a RIC framework using CW equations and an orbital parameterization using ROEs. Before exploring these frameworks, lets discuss the basics on how an object gets put into orbit.</p>
+<p>Imagine you are standing at the top of the mountain throwing a ball in a world with no air resistance. No matter how hard you throw the ball horizontally, the ball will be pulled downward due to gravity creating a parabolic trajectory. Now imagine being able to throw the ball so fast that the planet’s curvature downwards matches the rate at which the ball is falling. For every meter the ball drops, the planet also curves away beneath it by the same amount. When these rates match perfectly, the ball will be in an orbit around the planet.</p>
+<div id="fig-orbit" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-orbit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/orbit.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orbit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Orbits Thought Experiment. <em>Diagram generated with Gemini.</em>
+</figcaption>
+</figure>
+</div>
+<p>With the basic concept of orbits in place, lets now visit the two frameworks we will be studying.</p>
 <section id="clohessy-wiltshire-stm" class="level3">
 <h3 class="anchored" data-anchor-id="clohessy-wiltshire-stm">Clohessy Wiltshire STM</h3>
-<p>To understand how <span class="math inline">\(\mathbf{\Phi}\)</span> is formed using the CW equations, we must first visit the RIC frame. This is because the CW equations are defined in the RIC frame, which is fixed to the Chief satellite as shown in <a href="#fig-RIC_frame" class="quarto-xref">Figure&nbsp;2</a>.</p>
+<p>To understand how <span class="math inline">\(\mathbf{\Phi}\)</span> is formed using the CW equations, we must first visit the RIC frame. This is because the CW equations are defined in the RIC frame, which is fixed to the Chief satellite as shown in <a href="#fig-RIC_frame" class="quarto-xref">Figure&nbsp;3</a>.</p>
 <div id="fig-RIC_frame" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-RIC_frame-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/RIC_frame_CW.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-RIC_frame-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Chief-Deputy RIC Frame Geometry. <em>Diagram generated with Gemini.</em>
+Figure&nbsp;3: Chief-Deputy RIC Frame Geometry. <em>Diagram generated with Gemini.</em>
 </figcaption>
 </figure>
 </div>
@@ -180,14 +192,14 @@ Figure&nbsp;2: Chief-Deputy RIC Frame Geometry. <em>Diagram generated with Gemin
 </section>
 <section id="relative-orbital-element-stm" class="level3">
 <h3 class="anchored" data-anchor-id="relative-orbital-element-stm">Relative Orbital Element STM</h3>
-<p>This approach of relative orbital elements will require some understanding of how orbits are defined in space using classical orbital elements. A spacecraft’s orbit can be defined using six elements, the Semi-Major Axis (<span class="math inline">\(a\)</span>), Eccentricity (<span class="math inline">\(e\)</span>), Inclination (<span class="math inline">\(i\)</span>), Right Ascension of the Ascending Node (<span class="math inline">\(\Omega\)</span>), Argument of Perigee (<span class="math inline">\(\omega\)</span>), and the True Anomaly (<span class="math inline">\(\nu\)</span>). <a href="#fig-coe" class="quarto-xref">Figure&nbsp;3</a> shows how these elements represent the shape, size, and orientation of the spacecraft’s orbit in space.</p>
+<p>This approach of relative orbital elements will require some understanding of how orbits are defined in space using classical orbital elements. A spacecraft’s orbit can be defined using six elements, the Semi-Major Axis (<span class="math inline">\(a\)</span>), Eccentricity (<span class="math inline">\(e\)</span>), Inclination (<span class="math inline">\(i\)</span>), Right Ascension of the Ascending Node (<span class="math inline">\(\Omega\)</span>), Argument of Perigee (<span class="math inline">\(\omega\)</span>), and the True Anomaly (<span class="math inline">\(\nu\)</span>). <a href="#fig-coe" class="quarto-xref">Figure&nbsp;4</a> shows how these elements represent the shape, size, and orientation of the spacecraft’s orbit in space.</p>
 <div id="fig-coe" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-coe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/coe.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-coe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Classical orbital elements. <em>Diagram generated with Gemini.</em>
+Figure&nbsp;4: Classical orbital elements. <em>Diagram generated with Gemini.</em>
 </figcaption>
 </figure>
 </div>
@@ -252,7 +264,7 @@ Figure&nbsp;3: Classical orbital elements. <em>Diagram generated with Gemini.</e
 <img src="images/simulationsetup.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simsetup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Chief-Deputy Formation Initial Conditions. <em>Diagram generated with Gemini.</em>
+Figure&nbsp;5: Chief-Deputy Formation Initial Conditions. <em>Diagram generated with Gemini.</em>
 </figcaption>
 </figure>
 </div>
@@ -291,69 +303,62 @@ Figure&nbsp;4: Chief-Deputy Formation Initial Conditions. <em>Diagram generated 
 <img src="images/ric_frame_propagation_animation.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ric_gif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Radial/In-Track Dispersion Over 100 Orbits.
+Figure&nbsp;6: Radial/In-Track Dispersion Over 100 Orbits.
 </figcaption>
 </figure>
 </div>
-<p>Over the 100 orbit simulation, the initial Gaussian distribution becomes completely “bananafied”, no longer taking the form of a Gaussian distribution. In <a href="#fig-ric_gif" class="quarto-xref">Figure&nbsp;5</a>, the blue points represent the Monte Carlo samples, and the red ellipse represents the current <span class="math inline">\(3\sigma\)</span> ellipse produced by the linear covariance propagator. The error becomes noticeable by the fifth orbit and continues to grow from then on, with some samples having more than 2.5 meters of error from their expected state. <a href="#fig-ric_time" class="quarto-xref">Figure&nbsp;6</a> provides the full state evolution over the simulation, were the red lines represent the covariance from linear covariance propagation, the blue lines are the Monte Carlo samples, and the black line is the mean state propagated using the true dynamics.</p>
+<p>Over the 100 orbit simulation, the initial Gaussian distribution becomes completely “bananafied”, no longer taking the form of a Gaussian distribution. In <a href="#fig-ric_gif" class="quarto-xref">Figure&nbsp;6</a>, the blue points represent the Monte Carlo samples, and the red ellipse represents the current <span class="math inline">\(3\sigma\)</span> ellipse produced by the linear covariance propagator. The error becomes noticeable by the fifth orbit and continues to grow from then on, with some samples having more than 2.5 meters of error from their expected state. <a href="#fig-ric_time" class="quarto-xref">Figure&nbsp;7</a> provides the full state evolution over the simulation, were the red lines represent the covariance from linear covariance propagation, the blue lines are the Monte Carlo samples, and the black line is the mean state propagated using the true dynamics.</p>
 <div id="fig-ric_time" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ric_time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/ric_time_history.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ric_time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: RIC Frame State Evolution.
+Figure&nbsp;7: RIC Frame State Evolution.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-ric_time" class="quarto-xref">Figure&nbsp;6</a> shows that all of the components follow a linear trend except for the Radial state, which is nonlinear. We will revisit why this happens but before that, let’s look at how the ROE framework performs. <a href="#fig-roe_gif" class="quarto-xref">Figure&nbsp;7</a> shows the same distribution over 100 orbits, but this time represented using ROEs.</p>
+<p><a href="#fig-ric_time" class="quarto-xref">Figure&nbsp;7</a> shows that all of the components follow a linear trend except for the Radial state, which is nonlinear. We will revisit why this happens but before that, let’s look at how the ROE framework performs. <a href="#fig-roe_gif" class="quarto-xref">Figure&nbsp;8</a> shows the same distribution over 100 orbits, but this time represented using ROEs.</p>
 <div id="fig-roe_gif" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-roe_gif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/roe_propagation_animation.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-roe_gif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: ROE Dispersion Over 100 Orbits.
+Figure&nbsp;8: ROE Dispersion Over 100 Orbits.
 </figcaption>
 </figure>
 </div>
-<p>Earlier we discussed how a Semi-Major Axis offset will result in an In-Track drift when using ROEs, this is exactly what we see in this figure. Over the 100 orbits, the negative correlation between Semi-Major Axis and <span class="math inline">\(a_c \delta \lambda\)</span> is seen. The linear covariance propagation in this framework is able to capture state evolution from the Monte Carlo, resulting in a better state estimate. To provide a similar view as before, <a href="#fig-roe_time" class="quarto-xref">Figure&nbsp;8</a> shows the evolution of each component.</p>
+<p>Earlier we discussed how a Semi-Major Axis offset will result in an In-Track drift when using ROEs, this is exactly what we see in this figure. Over the 100 orbits, the negative correlation between Semi-Major Axis and <span class="math inline">\(a_c \delta \lambda\)</span> is seen. The linear covariance propagation in this framework is able to capture state evolution from the Monte Carlo, resulting in a better state estimate. To provide a similar view as before, <a href="#fig-roe_time" class="quarto-xref">Figure&nbsp;9</a> shows the evolution of each component.</p>
 <div id="fig-roe_time" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-roe_time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/roe_time_history.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-roe_time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: ROE Frame State Evolution.
+Figure&nbsp;9: ROE Frame State Evolution.
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="why-cw-framework-breaks-down" class="level2">
 <h2 class="anchored" data-anchor-id="why-cw-framework-breaks-down">Why CW Framework Breaks Down</h2>
-<p>Now let’s answer the why behind this problem. Mathematically, linear covariance propagation truncates the Taylor series expansion of the two-body equations of motion at first order, ignoring higher-order nonlinear terms. This truncation makes how we choose our coordinates critical to how well a linear model will track the true dynamics. In the CW framework, the dynamics are linearized around a circular chief orbit, assuming small offsets in a rotating RIC frame. These assumptions are valid for short time horizons, but as the time horizon evolves and separation increases, the truncated nonlinear terms become more present in the true system dynamics. As a result, the sample cloud bends into a “banana” shape. This is why we see the nonlinear Radial state in <a href="#fig-ric_time" class="quarto-xref">Figure&nbsp;6</a>, as the In-Track separation increases, the Deputy’s true path curves downward in the Radial direction. <a href="#fig-ric_2" class="quarto-xref">Figure&nbsp;9</a> shows the distribution of the propagated states in a formation with 10 m separation. We can see that the nonlinear terms don’t have a noticeable effect until later in the simulation, which is what we would expect.</p>
+<p>Now let’s answer the why behind this problem. Mathematically, linear covariance propagation truncates the Taylor series expansion of the two-body equations of motion at first order, ignoring higher-order nonlinear terms. This truncation makes how we choose our coordinates critical to how well a linear model will track the true dynamics. In the CW framework, the dynamics are linearized around a circular chief orbit, assuming small offsets in a rotating RIC frame. These assumptions are valid for short time horizons, but as the time horizon evolves and separation increases, the truncated nonlinear terms become more present in the true system dynamics. As a result, the sample cloud bends into a “banana” shape. This is why we see the nonlinear Radial state in <a href="#fig-ric_time" class="quarto-xref">Figure&nbsp;7</a>, as the In-Track separation increases, the Deputy’s true path curves downward in the Radial direction. <a href="#fig-ric_2" class="quarto-xref">Figure&nbsp;10</a> shows the distribution of the propagated states in a formation with 10 m separation. We can see that the nonlinear terms don’t have a noticeable effect until later in the simulation, which is what we would expect.</p>
 <div id="fig-ric_2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ric_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/ric_frame_propagation_animation2.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ric_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Radial/In-Track Dispersion Over 30 Orbits.
+Figure&nbsp;10: Radial/In-Track Dispersion Over 30 Orbits.
 </figcaption>
 </figure>
 </div>
-<p>Relative Orbital Elements do a better job at handling linear propagation because their state representation aligns more closely with the geometry of an orbit compared to the rotating RIC frame. Earlier, we discussed how the elements of <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are either static or drifting In-Track at a constant rate. The drift term <span class="math inline">\(\mathbf{\Phi}_{ROE[1,0]} = -\frac{3}{2}nt\)</span> can be understood by thinking about how an object orbits Earth. Imagine you are standing at the top of the mountain throwing a ball in a world with no air resistance. No matter how hard you throw the ball horizontally, the ball will be pulled downward due to gravity creating a parabolic trajectory. Now imagine being able to throw the ball so fast that the planet’s curvature downwards matches the rate at which the ball is falling. For every meter the ball drops, the planet also curves away beneath it by the same amount. When these rates match perfectly, the ball will be in an orbit around the planet.</p>
-<div id="fig-orbit" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-orbit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/orbit.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orbit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Orbits Thought Experiment. <em>Diagram generated with Gemini.</em>
-</figcaption>
-</figure>
-</div>
-<p>The speed needed to remain in a circular orbit around the planet is defined by <span class="math inline">\(v=\sqrt{\frac{\mu}{r}}\)</span>, meaning a higher orbit requires a lower orbital speed. If the Deputy is at a higher altitude than the Chief (a positive <span class="math inline">\(a_c \delta a\)</span>), it will move slower along a longer path, causing it to fall behind and appear to drift backward from the Chief’s perspective. This is what the <span class="math inline">\(-\frac{3}{2}nt\)</span> term captures: a positive <span class="math inline">\(a_c \delta a\)</span> will result in a negative In-Track drift rate.</p>
+<p>Relative Orbital Elements do a better job at handling linear propagation because their state representation aligns more closely with the geometry of an orbit compared to the rotating RIC frame. Earlier, we discussed how the elements of <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are either static or drifting In-Track at a constant rate. The drift term <span class="math inline">\(\mathbf{\Phi}_{ROE[1,0]} = -\frac{3}{2}nt\)</span> can be understood by revisiting our discussion about how objects are placed into orbits. The speed required for an object in a circular orbit at a given radius from the planet’s center is given by <a href="#eq-vel" class="quarto-xref">Equation&nbsp;13</a>.</p>
+<p><span id="eq-vel"><span class="math display">\[
+     v = \sqrt{\frac{\mu}{r}}
+\tag{13}\]</span></span></p>
+<p>Here, <span class="math inline">\(\mu\)</span> is the standard gravitational parameter of the planet, with a value of <span class="math inline">\(\mu \approx 3.986×10^{14} \text{m}^3/\text{s}^2\)</span> for Earth. As the radius increases, the speed required to maintain an orbit decreases. If the Deputy is at a higher altitude than the Chief (a positive <span class="math inline">\(a_c \delta a\)</span>), it will move slower along a longer path, causing it to fall behind and appear to drift backward from the Chief’s perspective. This is what the <span class="math inline">\(-\frac{3}{2}nt\)</span> term captures: a positive <span class="math inline">\(a_c \delta a\)</span> will result in a negative In-Track drift rate.</p>
 <p>The constant terms in <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are expected in a two-body simulation where there are no perturbing forces except gravity. We can see that the ROE framework does a really good job at representing what we would expect in a two-body simulation. As a result, the linear covariance propagation using <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> is able to track the samples from the Monte Carlo simulation.</p>
 </section>
 <section id="takeaways" class="level2">
