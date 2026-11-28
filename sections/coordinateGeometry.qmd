@@ -2,7 +2,7 @@
 
 While @eq-lincov stays the same, the STM $\mathbf{\Phi}$ changes depending on the state representation we choose --- 
 as well as its ability to accurately capture the nonlinear dynamics present in orbit. As mentioned above, we will take two different state representations: a RIC framework
-using CW equations and an orbital parameterization using ROEs. Before exploring these frameworks, letss discuss the basics on 
+using CW equations and an orbital parameterization using ROEs. Before exploring these frameworks, let's discuss the basics on 
 how an object gets put into orbit.
 
 Imagine you are standing at the top of the mountain throwing a ball in a world with no air resistance. 

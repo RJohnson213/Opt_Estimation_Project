@@ -131,7 +131,7 @@ Figure&nbsp;1: Chief-Deputy formation flight geometry. <em>Diagram generated wit
 </section>
 <section id="coordinate-geometry" class="level2">
 <h2 class="anchored" data-anchor-id="coordinate-geometry">Coordinate Geometry</h2>
-<p>While <a href="#eq-lincov" class="quarto-xref">Equation&nbsp;1</a> stays the same, the STM <span class="math inline">\(\mathbf{\Phi}\)</span> changes depending on the state representation we choose — as well as its ability to accurately capture the nonlinear dynamics present in orbit. As mentioned above, we will take two different state representations: a RIC framework using CW equations and an orbital parameterization using ROEs. Before exploring these frameworks, letss discuss the basics on how an object gets put into orbit.</p>
+<p>While <a href="#eq-lincov" class="quarto-xref">Equation&nbsp;1</a> stays the same, the STM <span class="math inline">\(\mathbf{\Phi}\)</span> changes depending on the state representation we choose — as well as its ability to accurately capture the nonlinear dynamics present in orbit. As mentioned above, we will take two different state representations: a RIC framework using CW equations and an orbital parameterization using ROEs. Before exploring these frameworks, let’s discuss the basics on how an object gets put into orbit.</p>
 <p>Imagine you are standing at the top of the mountain throwing a ball in a world with no air resistance. No matter how hard you throw the ball horizontally, the ball will be pulled downward due to gravity creating a parabolic trajectory. Now imagine being able to throw the ball so fast that the planet’s curvature downwards matches the rate at which the ball is falling. For every meter the ball drops, the planet also curves away beneath it by the same amount. When these rates match perfectly, the ball will be in an orbit around the planet.</p>
 <div id="fig-orbit" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -366,12 +366,12 @@ Figure&nbsp;11: Linear model accuracy.
 </figure>
 </div>
 <p>Relative Orbital Elements do a better job at handling linear propagation because their state representation aligns more closely with the geometry of an orbit compared to the rotating RIC frame. In Cartesian RIC, the In-Track axis is a straight tangent line fixed to the Chief satellite, so as the Deputy drifts along the orbit, its true path physically curves “downward” in the Radial direction—creating the banana shape. In ROEs, <span class="math inline">\(a_c \delta \lambda\)</span> measures arc length along the curved orbit, so the curvature of the orbit is built directly into the coordinate system rather than treated as a nonlinear error.</p>
-<p>Lets now look at the terms found in <a href="#eq-ROE_stm" class="quarto-xref">Equation&nbsp;9</a>. Earlier, we discussed how the elements of <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are either static or drifting In-Track at a constant rate. The drift term <span class="math inline">\(\mathbf{\Phi}_{ROE[1,0]} = -\frac{3}{2}nt\)</span> can be understood by revisiting our discussion about how objects are placed into orbits. The speed required for an object in a circular orbit at a given radius from the planet’s center is given by <a href="#eq-vel" class="quarto-xref">Equation&nbsp;13</a>.</p>
+<p>Let’s now look at the terms found in <a href="#eq-ROE_stm" class="quarto-xref">Equation&nbsp;9</a>. Earlier, we discussed how the elements of <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are either static or drifting In-Track at a constant rate. The drift term <span class="math inline">\(\mathbf{\Phi}_{ROE[1,0]} = -\frac{3}{2}nt\)</span> can be understood by revisiting our discussion about how objects are placed into orbits. The speed required for an object in a circular orbit at a given radius from the planet’s center is given by <a href="#eq-vel" class="quarto-xref">Equation&nbsp;13</a>.</p>
 <p><span id="eq-vel"><span class="math display">\[
      v = \sqrt{\frac{\mu}{r}}
 \tag{13}\]</span></span></p>
 <p>Here, <span class="math inline">\(\mu\)</span> is the standard gravitational parameter of the planet, with a value of <span class="math inline">\(\mu \approx 3.986×10^{14} \text{m}^3/\text{s}^2\)</span> for Earth. As the radius increases, the speed required to maintain an orbit decreases. If the Deputy is at a higher altitude than the Chief (a positive <span class="math inline">\(a_c \delta a\)</span>), it will move slower along a longer path, causing it to fall behind and appear to drift backward from the Chief’s perspective. This is what the <span class="math inline">\(-\frac{3}{2}nt\)</span> term captures: a positive <span class="math inline">\(a_c \delta a\)</span> will result in a negative In-Track drift rate.</p>
-<p>The constant terms in <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are expected in a two-body simulation where there the only modeled force is gravity. We can see that the ROE framework does a really good job at representing what we would expect in a two-body simulation. As a result, the linear covariance propagation using <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> is able to track the samples from the Monte Carlo simulation.</p>
+<p>The constant terms in <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are expected in a two-body simulation where the the only modeled force is gravity. We can see that the ROE framework does a really good job at representing what we would expect in a two-body simulation. As a result, the linear covariance propagation using <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> is able to track the samples from the Monte Carlo simulation.</p>
 </section>
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
@@ -869,7 +869,7 @@ Figure&nbsp;11: Linear model accuracy.
   </script>
 </div> <!-- /content -->
 <div id="ai-note" class="text-muted mt-4 pt-3 border-top" style="font-size: 0.85em; opacity: 0.8;">
-  <p><strong>Note on AI Use:</strong> Gemini was used to generate the conceptual diagrams (Figures 1, 2, 3, 4, and 9) and to assist with formatting the blog structure.</p>
+  <p><strong>Note on AI Use:</strong> Gemini was used to generate the conceptual diagrams (Figures 1-5) and to assist with formatting the blog structure.</p>
 </div>
 <script>
   const aiNote = document.getElementById("ai-note");
