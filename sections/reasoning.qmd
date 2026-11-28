@@ -12,8 +12,19 @@ We can see that the nonlinear terms don't have a noticeable effect until later i
 
 ![Radial/In-Track Dispersion Over 30 Orbits.](images/ric_frame_propagation_animation2.gif){#fig-ric_2 width="80%" fig-align="center"}
 
-Relative Orbital Elements do a better job at handling linear propagation because their state representation aligns more closely with the geometry of an orbit compared to the rotating RIC frame. Earlier, we discussed 
-how the elements of $\mathbf{\Phi}_{ROE}$ are either static or drifting In-Track at a constant rate. The drift term $\mathbf{\Phi}_{ROE[1,0]} = -\frac{3}{2}nt$ can be understood 
+To quantify how accurately each model bounds the true uncertainty over time, we will calculate the squared Mahalanobis distance, 
+$d_M^2 = (x_{true} - x_{est})^T P^{-1} (x_{true} - x_{est})$, for each Monte Carlo sample after every orbit. A true 6D Gaussian distribution will follow a chi-squared distribution, which means 
+that roughly $99.7\%$ of the samples will fall inside the $3\sigma$ bounds. To isolate the covariance distortion from any mean-propagation offset, we will center the nonlinear RIC sample cloud on the CW nominal 
+trajectory. @fig-containment shows that the ROE framework holds steady near the theoretical $99.7\%$ bound across the study for both a 10 m and 1 km separation, while the RIC framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
+
+![Linear model accuracy.](images/containment.png){#fig-containment width="80%" fig-align="center"}
+
+Relative Orbital Elements do a better job at handling linear propagation because their state representation aligns more closely with the geometry of an orbit compared to the rotating RIC frame. In Cartesian 
+RIC, the In-Track axis is a straight tangent line fixed to the Chief satellite, so as the Deputy drifts along the orbit, its true path physically curves "downward" in 
+the Radial direction---creating the banana shape. In ROEs, $a_c \delta \lambda$ measures arc length along the curved orbit, so the curvature of the orbit is built directly into 
+the coordinate system rather than treated as a nonlinear error.
+
+Lets now look at the terms found in @eq-ROE_stm. Earlier, we discussed how the elements of $\mathbf{\Phi}_{ROE}$ are either static or drifting In-Track at a constant rate. The drift term $\mathbf{\Phi}_{ROE[1,0]} = -\frac{3}{2}nt$ can be understood 
 by revisiting our discussion about how objects are placed into orbits. The speed required for an object in a circular orbit at a given radius from the planet's center is given by @eq-vel.
 
 $$
@@ -25,6 +36,6 @@ the speed required to maintain an orbit decreases. If the Deputy is at a higher 
 causing it to fall behind and appear to drift backward from the Chief's perspective. This is what the $-\frac{3}{2}nt$ term captures: 
 a positive $a_c \delta a$ will result in a negative In-Track drift rate.
 
-The constant terms in $\mathbf{\Phi}_{ROE}$ are expected in a two-body simulation where there are no perturbing forces except gravity. We can see that the ROE framework does a 
+The constant terms in $\mathbf{\Phi}_{ROE}$ are expected in a two-body simulation where there the only modeled force is gravity. We can see that the ROE framework does a 
 really good job at representing what we would expect in a two-body simulation. As a result, the linear covariance propagation using $\mathbf{\Phi}_{ROE}$ is able to track the samples from the 
 Monte Carlo simulation.

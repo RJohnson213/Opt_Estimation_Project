@@ -22,7 +22,7 @@ allowing us to initialize $P_0$ as a covariance matrix formed from a GPS specifi
 covariances for both methods, where each covariance represents the same sensor uncertainty.
 
 $$
-\mathbf{P}_{0,\text{RTN}} =
+\mathbf{P}_{0,\text{RIC}} =
 \begin{bmatrix}
 2.560 \times 10^{-4} & 0 & 0 & 0 & 0 & 0 \\
 0 & 4.050 \times 10^{-4} & 0 & 0 & 0 & 0 \\
