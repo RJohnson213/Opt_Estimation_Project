@@ -19,7 +19,7 @@ With the basic concept of orbits in place, let's now visit the two frameworks we
 To understand how $\mathbf{\Phi}$ is formed using the CW equations, we must first visit the RIC frame. This is because the CW equations are defined in the RIC frame, which is 
 fixed to the Chief satellite as shown in @fig-RIC_frame.
 
-![Chief-Deputy RIC Frame Geometry. *Diagram generated with Gemini.*](images/RIC_frame_cw.jpg){#fig-RIC_frame width="80%" fig-align="center"}
+![Chief-Deputy RIC Frame Geometry. *Diagram generated with Gemini.*](images/RIC_frame.jpg){#fig-RIC_frame width="80%" fig-align="center"}
 
 The radial unit vector is defined by @eq-Radial.
 
