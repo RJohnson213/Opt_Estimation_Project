@@ -15,9 +15,12 @@ We can see that the nonlinear terms don't have a noticeable effect until later i
 To quantify how accurately each model bounds the true uncertainty over time, we will calculate the squared Mahalanobis distance, 
 $d_M^2 = (x_{true} - x_{est})^T P^{-1} (x_{true} - x_{est})$, for each Monte Carlo sample after every orbit. A true 6D Gaussian distribution will follow a chi-squared distribution, which means 
 that roughly $99.7\%$ of the samples will fall inside the $3\sigma$ bounds. To isolate the covariance distortion from any mean-propagation offset, we will center the nonlinear RIC sample cloud on the CW nominal 
-trajectory. @fig-containment shows that the ROE framework holds steady near the theoretical $99.7\%$ bound across the study for both a 10 m and 1 km separation, while the RIC framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
+trajectory. @fig-containment shows that the ROE framework holds steady near the theoretical $99.7\%$ bound across the study for both a 10 m and 1 km separation, while the CW (RIC) framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
 
 ![Linear model accuracy.](images/containment.png){#fig-containment width="80%" fig-align="center"}
+
+Notice how the CW (RIC) containment drops much earlier here than the banana shape appears in @fig-ric_gif and @fig-ric_2. This is because 
+@fig-containment is evaluating the full 6-dimensional state compared to the 2-dimensional projections in the other figures.
 
 Relative Orbital Elements do a better job at handling linear propagation because their state representation aligns more closely with the geometry of an orbit compared to the rotating RIC frame. In Cartesian 
 RIC, the In-Track axis is a straight tangent line fixed to the Chief satellite, so as the Deputy drifts along the orbit, its true path physically curves "downward" in 
