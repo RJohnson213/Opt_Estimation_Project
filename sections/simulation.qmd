@@ -18,8 +18,8 @@ above, we can construct a direction cosine matrix to convert our states into the
 
 Another set of functions will be created to solve for the necessary STMs in order to propagate 
 the covariance forward in time, representing the linear covariance propagation. The uncertainty in this simulation is modeled as GPS sensor noise, 
-allowing us to initialize $P_0$ as a covariance matrix formed from a GPS specification sheet. @eq-P_RTN and @eq-P_ROE show the initial 
-covariances for both methods, where each covariance represents the same sensor uncertainty.
+allowing us to initialize $P_0$ as a covariance matrix formed from a GPS specification sheet. @eq-P_RTN shows the initial 
+covariances in the RIC frame.
 
 $$
 \mathbf{P}_{0,\text{RIC}} =
@@ -32,6 +32,26 @@ $$
 0 & 0 & 0 & 0 & 0 & 1.125 \times 10^{-6}
 \end{bmatrix}
 $${#eq-P_RTN}
+
+Converting the covariance matrix from the RIC frame into relative orbital elements will require a mapping matrix between both representations, labeled as $\mathbf{M}_{RIC \to ROE}$. 
+In his work, D'amico presents this matrix as:[^4]
+
+$$
+\mathbf{M}_{RIC \to ROE}(u_c) = \begin{bmatrix}
+4 & 0 & 0 & 0 & \frac{2}{n} & 0 \\
+0 & 1 & 0 & -\frac{2}{n} & 0 & 0 \\
+3\cos u_c & 0 & 0 & \frac{1}{n}\sin u_c & \frac{2}{n}\cos u_c & 0 \\
+3\sin u_c & 0 & 0 & -\frac{1}{n}\cos u_c & \frac{2}{n}\sin u_c & 0 \\
+0 & 0 & \sin u_c & 0 & 0 & \frac{1}{n}\cos u_c \\
+0 & 0 & -\cos u_c & 0 & 0 & \frac{1}{n}\sin u_c
+\end{bmatrix}
+$$ {#eq-map_mat}
+
+This mapping matrix is then used in @eq-map to convert from $\mathbf{P}_{0,\text{RIC}}$ to $\mathbf{P}_{0,\text{ROE}}$.
+
+$$
+\mathbf{P}_{0,\text{ROE}} = \mathbf{M}_{RIC \to ROE}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_{RIC \to ROE}(u_{0,c})^T
+$$ {#eq-map}
 
 $$
 \mathbf{P}_{0,\text{ROE}} =
