@@ -1,45 +1,45 @@
-## Relative State Formulations: Cartesian RIC vs. Relative Orbital Elements.
+## Relative State Formulations: Cartesian RIC vs. Relative Orbital Elements
 
 To evaluate how relative spacecraft uncertainty evolves, we must define the state transition matrix $\mathbf{\Phi}(t,t_0)$. 
 Because $\mathbf{\Phi}$ relies on linearized dynamics, its performance depends on our choice of state representation. Here, 
-we will formulate and evaluate two distince parameterizations: first, local Cartesian coordinates in the rotating Radial, In-Track, Cross-Track (RIC) frame, and second, Relative Orbital 
-Elements (ROEs) formulated in the keplerian orbital element domain.
+we will formulate and evaluate two distinct parameterizations: first, local Cartesian coordinates in the rotating Radial, In-Track, Cross-Track (RIC) frame, and second, Relative Orbital 
+Elements (ROEs) formulated in the Keplerian orbital element domain.
 
-### Clohessy Wiltshire STM
+### Clohessy-Wiltshire STM
 
-The first $\mathbf{\Phi}$ will be formulated using a set of equations known as the Clohessy Wiltshire (CW) equations. These equations 
-describe the relative motion of one satellite with respect to the Chief satellite in the RIC frame. The origin of the RIC frame is fixed to the Chief satellite as shown in @fig-RIC_frame.
+The first $\mathbf{\Phi}$ will be formulated using a set of equations known as the Clohessy-Wiltshire (CW) equations. These equations 
+describe the relative motion of the Deputy satellite with respect to the Chief satellite in the RIC frame. The origin of the RIC frame is fixed to the Chief satellite as shown in @fig-RIC_frame.
 
 ![Chief-Deputy RIC Frame Geometry. *Diagram generated with Gemini.*](images/RIC_frame_CW.jpg){#fig-RIC_frame width="80%" fig-align="center"}
 
-Lets let {$\mathbf{\hat{R}}, \mathbf{\hat{I}}, \mathbf{\hat{C}}$} be the basis vectors for the RIC frame. The Radial direction, $\mathbf{\hat{R}}$, is defined by @eq-Radial.
+Let $\{\mathbf{\hat{R}}, \mathbf{\hat{I}}, \mathbf{\hat{C}}\}$ be the unit basis vectors for the RIC frame. The Radial direction, $\mathbf{\hat{R}}$, is defined by @eq-Radial.
 
 $$
-\mathbf{\hat{R}} = \frac{\mathbf{r_c}}{\|\mathbf{r_c}\|}
+\mathbf{\hat{R}} = \frac{\mathbf{r}_c}{\|\mathbf{r}_c\|}
 $$ {#eq-Radial}
 
-Where $\mathbf{r}_c$ is the position vector of the spacecraft in the ECI frame, and the subscript c denotes the Chief. The Cross-Track direction, $\mathbf{\hat{C}}$
- is then defined in @eq-Cross.
+where $\mathbf{r}_c$ is the position vector of the Chief spacecraft in the Earth-Centered Inertial (ECI) frame, and the subscript $c$ denotes the Chief. The Cross-Track direction, $\mathbf{\hat{C}}$,
+is then defined in @eq-Cross.
 
 $$
-  \mathbf{\hat{C}} = \frac{\mathbf{r_c}\times\mathbf{v_c}}{\|\mathbf{r_c}\times\mathbf{v_c}\|}
+  \mathbf{\hat{C}} = \frac{\mathbf{r}_c \times \mathbf{v}_c}{\|\mathbf{r}_c \times \mathbf{v}_c\|}
 $${#eq-Cross}
 
-Where $\mathbf{v}_c$ is the spacecraft's velocity vector in the ECI frame. With the Radial and Cross-Track directions defined, the In-Track direction, $\mathbf{\hat{I}}$ is defined as 
+where $\mathbf{v}_c$ is the Chief's velocity vector in the ECI frame. With the Radial and Cross-Track directions defined, the In-Track direction, $\mathbf{\hat{I}}$, is defined as
 
 $$
-  \mathbf{\hat{I}} = \hat{C} \times \hat{R}
+  \mathbf{\hat{I}} = \mathbf{\hat{C}} \times \mathbf{\hat{R}}
 $${#eq-IN}
 
-The relative position vector of the Deputy spacecraft with respect to the Chief is represented in this basis by the cartesian coordiantes x, y, and z:
+The relative position vector of the Deputy spacecraft with respect to the Chief is represented in this basis by the Cartesian coordinates $x$, $y$, and $z$:
 
 $$
- \mathbf{\delta r} = x \hat{R} + y \hat{I} + z \hat{C}
+ \delta\mathbf{r} = x \mathbf{\hat{R}} + y \mathbf{\hat{I}} + z \mathbf{\hat{C}}
 $$
 
-Where x represents the Radial displacement, y the In-Track displacement, and z the Cross-Track displacement. Under the assumptions that 
+where $x$ represents the Radial displacement, $y$ the In-Track displacement, and $z$ the Cross-Track displacement. Under the assumptions that 
 the Chief satellite is in a circular orbit ($e_c = 0$), and the Deputy is close enough that $\|\delta \mathbf{r}\| \ll \|\mathbf{r}_c\|$, 
-the relative motion is governed by the linearized Clohessy---Wiltshire (CW) equations of motion:[^1]
+the relative motion is governed by the linearized Clohessy-Wiltshire (CW) equations of motion:[^1]
 
 $$
 \begin{aligned}
@@ -53,10 +53,10 @@ where mean motion is related to the Chief's semi-major axis $a_c$ via Kepler's t
 and $a_c$ equals the Chief's orbital radius in a circular orbit.
 
 
-By analytically integrating @eq-cw, we can construct the relative state vector $\mathbf{X}_{RIC} = [x, y, z, \dot{x}, \dot{y}, \dot{z}]^T$ and its linear state transition matrix:
+By analytically integrating @eq-cw—setting $t_0 = 0$ and writing $n \equiv n_c$ for brevity—we can construct the relative state vector $\mathbf{X}_{RIC} = [x, y, z, \dot{x}, \dot{y}, \dot{z}]^T$ and its linear state transition matrix:
 
 $$
-  \mathbf{\Phi}_{RIC}(t, t_0) = \begin{bmatrix}
+  \mathbf{\Phi}_{RIC}(t) = \begin{bmatrix}
   4 - 3 \cos(nt) & 0 & 0 & \frac{1}{n}\sin(nt) & \frac{2}{n} (1 - \cos(nt)) & 0 \\
   6(\sin(nt) - nt) & 1 & 0 & \frac{2}{n} (\cos(nt) - 1) & \frac{1}{n} (4\sin(nt) - 3nt) & 0 \\
   0 & 0 & \cos(nt) & 0 & 0 & \frac{1}{n} \sin(nt) \\
@@ -66,18 +66,18 @@ $$
   \end{bmatrix}
 $$ {#eq-phi_cw}
 
-As we look at @eq-phi_cw, there are two things worth noting, the first is that 
-the Cross-Track component is completely decoupled from both the Radial and In-Track directions, and the second is that the In-Track has secular drift caused by the $nt$ term.
+As we look at @eq-phi_cw, there are two things worth noting: first, the Cross-Track component is completely decoupled from both the Radial and In-Track directions; second, while the In-Track component has secular drift caused by the $nt$ terms, the Radial row is purely periodic.
+
 
 ### Relative Orbital Element STM
 
 This approach of relative orbital elements will require some understanding of how orbits are defined in space using classical orbital elements. 
-A spacecraft's orbit can be defined using six elements, the Semi-Major Axis ($a$), Eccentricity ($e$), Inclination ($i$), Right Ascension of the Ascending Node ($\Omega$), Argument of Perigee ($\omega$), and the True Anomaly ($\nu$). 
+A spacecraft's orbit can be defined using six elements: the Semi-Major Axis ($a$), Eccentricity ($e$), Inclination ($i$), Right Ascension of the Ascending Node ($\Omega$), Argument of Perigee ($\omega$), and True Anomaly ($\nu$). 
 @fig-coe shows how these elements represent the shape, size, and orientation of the spacecraft's orbit in space.
 
 ![Classical orbital elements. *Diagram generated with Gemini.*](images/coe.jpg){#fig-coe width="80%" fig-align="center"}
 
-Just like how the Deputy's location in the RIC frame can be defined by some $\delta \mathbf{X}$, it can also be represented by some difference in orbital elements. 
+Just like how the Deputy's location in the RIC frame can be defined by $\mathbf{X}_{RIC}$, it can also be represented by some difference in orbital elements. 
 There are many different Relative Orbital Element sets but we will focus on the set developed by D'Amico, shown in @eq-ROE.[^2]
 
 $$
@@ -101,11 +101,11 @@ $$
   \end{bmatrix}
 $${#eq-ROE}
 
-Where $u$ represents the mean Argument of Latitude which is defined as $u = M + \omega$, with $M$ being equivalent to $\nu$ in a circular orbit, and the subscript $x,y$ are used to represent the x and y components of the Eccentricity vector. 
+where the subscript $d$ denotes the Deputy, $u = M + \omega$ is the mean argument of latitude with mean anomaly $M$ (equivalent to $\nu$ in a circular orbit), and $e_x = e\cos\omega$ and $e_y = e\sin\omega$ are the components of the eccentricity vector in the orbital plane.
 D'Amico takes this approach one step farther by dimensionalizing these elements by $a_c$.
 
 $$
-  a_c \delta \boldsymbol{\alpha} 
+  \mathbf{X}_{ROE} = a_c \delta \boldsymbol{\alpha} 
   = 
   \begin{bmatrix}
       a_c \delta a \\
@@ -117,10 +117,11 @@ $$
   \end{bmatrix}
 $${#eq-dim_roe}
 
+
 @eq-dim_roe represents the relative state vector that we will be using in this framework. For this study, the two 
-important components to look at will be $a_c \delta a$ and $a_c \delta \lambda$, which will closely resemble the Radial and In-Track components 
-from the RIC frame. It is important to note that while the In-Track component in the RIC frame is literally "forward" or "backward" in space, 
-$a_c \delta \lambda$ represents the actual progression in orbit. We will skip the lengthy derivation and jump straight to $\mathbf{\Phi}_{ROE}$ as developed by D’Amico.[^3]
+important components to look at will be $a_c \delta a$ and $a_c \delta \lambda$, which represent the mean (orbit-averaged) 
+Radial and In-Track offsets. It is important to note that while the In-Track component in the RIC frame is literally "forward" or "backward" in space, 
+$a_c \delta \lambda$ represents the curved arc-length pregression along the orbit. We will skip the lengthy derivation and jump straight to $\mathbf{\Phi}_{ROE}$ as developed by D’Amico.[^3]
 This formulation was derived such that it accounts for $J_2$ perturbations (caused by the non-spherical shape of the Earth), making it very useful in Low Earth Orbit (LEO). For the purposes of this study, we will set 
 the $J_2$ terms to zero in our tests to keep the comparison the same with our unperturbed two-body setup, resulting in @eq-ROE_stm.
 
@@ -135,6 +136,7 @@ $$
 \end{bmatrix}
 $$ {#eq-ROE_stm}
 
-In @eq-ROE_stm, we see that the only cause of In-Track drift is due to an offset in the Semi-Major Axis, all other components are static. 
-A result of this structure is the slow change in orbital elements over time. A small state error in a Cartesian framework will result in large deviations 
-as the error is propagated, whereas the same initial error represented in an ROE framework will result in a slightly shifted yet bounded geometry. 
+In @eq-ROE_stm, we see that under two-body gravity, five of the six ROEs are exact constants, 
+while only $a_c \delta\lambda$ drifts due to a semi-major axis offset. Because the true drift rate comes directly 
+from Kepler's third law and is nearly linear for small offsets, the ROE linear model stays accurate over long time 
+horizons.

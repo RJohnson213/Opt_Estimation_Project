@@ -1,27 +1,28 @@
 ## Results
 
-Let's jump straight to the most revealing plot showing how the linear covariance propagation fails for the RIC frame. 
+Let's jump straight to the most revealing plot showing how linear covariance propagation fails in the RIC frame. To expose the secular nonlinearity cleanly without once-per-orbit oscillations hiding the trend, @fig-ric_gif samples the dispersion at every full orbital period ($t = kT$).
 
 ![Radial/In-Track Dispersion Over 100 Orbits.](images/ric_frame_propagation_animation.gif){#fig-ric_gif width="80%" fig-align="center"}
 
-Over the 100 orbit simulation, the initial Gaussian distribution becomes completely "bananafied", no longer taking the form of a Gaussian distribution. 
+Over the 100-orbit simulation, the initial Gaussian distribution becomes completely "bananafied", no longer taking the form of a Gaussian distribution. 
 In @fig-ric_gif, the blue points represent the Monte Carlo samples, and the red ellipse represents the current $3\sigma$ ellipse produced by the linear covariance 
-propagator. The error becomes noticeable by the fifth orbit and continues to grow from then on, with some samples having more than 
-2.5 meters of error from their expected state. @fig-ric_time provides the full state evolution over the simulation, where the red lines represent the $3\sigma$ bounds from linear covariance propagation, the blue lines 
-are the Monte Carlo samples, and the black line is the mean state propagated using the true dynamics.
+propagator. Because the Radial row of @eq-phi_cw returns to $[1, 0, 0, 0, 0, 0]$ after each full orbit, the linear propagator predicts zero radial uncertainty growth ($3\sigma_x \approx 4.8\text{ cm}$). In reality, the error becomes noticeable by the fifth orbit and continues to grow from then on, with some samples dropping more than 
+2.5 meters radially below the linear $3\sigma$ ellipse. @fig-ric_time provides the full state evolution over the simulation, where the red lines represent the $3\sigma$ bounds from linear covariance propagation, the blue lines 
+are the Monte Carlo samples, and the black line is the nominal trajectory propagated using the true dynamics.
 
 ![RIC Frame State Evolution.](images/ric_time_history.png){#fig-ric_time width="80%" fig-align="center"}
 
-@fig-ric_time shows that all of the components follow a linear trend except for the Radial state, which is nonlinear. 
-We will revisit why this happens but before that, let's look at how the ROE framework performs. @fig-roe_gif shows the same distribution over 100 orbits, but this 
+@fig-ric_time shows that five of the six RIC components stay well within their linear $3\sigma$ bounds over the 100 orbits, while the Radial position ($x$) diverges dramatically as the Monte Carlo trajectories curve downward outside the flat linear bounds. 
+We will revisit why this happens, but before that, let's look at how the ROE framework performs. @fig-roe_gif shows the same distribution over 100 orbits, but this 
 time represented using ROEs.
 
 ![ROE Dispersion Over 100 Orbits.](images/roe_propagation_animation.gif){#fig-roe_gif width="80%" fig-align="center"}
 
-Earlier we discussed how a Semi-Major Axis offset will result in an In-Track drift when using ROEs, this is exactly what we see 
-in this figure. Over the 100 orbits, the negative correlation between Semi-Major Axis and $a_c \delta \lambda$ is seen. The linear covariance 
-propagation in this framework is able to capture state evolution from the Monte Carlo, resulting in a better state estimate. 
+Earlier we discussed how a Semi-Major Axis offset will result in an In-Track drift when using ROEs; this is exactly what we see 
+in this figure. Over the 100 orbits, a clear negative correlation develops between Semi-Major Axis ($a_c \delta a$) and $a_c \delta \lambda$—a larger semi-major axis slows the Deputy's mean motion, causing it to drift behind the Chief. Unlike in the RIC frame, the distribution stays Gaussian, and linear covariance 
+propagation in this framework accurately captures the Monte Carlo dispersion, resulting in reliable $3\sigma$ uncertainty bounds. 
 To provide a similar view as before, @fig-roe_time shows the evolution of each component.
 
-![ROE Frame State Evolution.](images/roe_time_history.png){#fig-roe_time width="80%" fig-align="center"}
+![ROE State Evolution.](images/roe_time_history.png){#fig-roe_time width="80%" fig-align="center"}
 
+In @fig-roe_time, five of the six ROEs remain constant while $a_c \delta \lambda$ spreads linearly over time, and all six components remain well-bounded by the linear $3\sigma$ envelopes across all 100 orbits.

@@ -1,42 +1,41 @@
 ## Simulation
 
 Let's now discuss how we will simulate relative motion between the Chief and Deputy. Python has a library called SSAPy, which allows us 
-to model satellites in orbit using the two-body dynamics equation shown below.
+to model satellites in orbit using the nonlinear two-body dynamics equation shown below.
 
 $$
 \ddot{\mathbf{r}} = -\frac{\mu}{r^3}\mathbf{r}
 $${#eq-two_body}
 
 By building some helper functions, we can allow two satellites to be propagated simultaneously for formation flight. This propagator will represent the 
-truth model, and will be used for the Monte Carlo simulation discussed below. In this simulation, both satellites will be in a circular orbit 500 km above the Earth's surface. We will 
-initialize the Deputy satellite at its nominal state 1 km In-Track behind the Chief in the reference orbit and propagate both satellites for 100 orbits. This regime is 
+truth model, and will be used for the Monte Carlo simulation discussed below. In this simulation, the Chief is initialized in a circular orbit 500 km above Earth's surface ($a_c = 6{,}878.137\text{ km}$, $e_c = 0$, $u_{0,c} = 0$, $i_c = 0$, $\Omega_c = 0$). We 
+initialize the Deputy satellite at its nominal state 1 km behind the Chief along the circular reference orbit ($\bar{\mathbf{X}}_{0,\text{ROE}} = [0,\, -1000,\, 0,\, 0,\, 0,\, 0]^T\text{ m}$) and propagate both satellites for 100 orbits. This regime is 
 chosen because a 1 km offset satisfies the small-separation assumption ($\|\delta\mathbf{r}\| \ll r_c$) at $t_0$, while a 100-orbit (~6.5-day) horizon gives secular drift from initial semi-major 
 axis uncertainty enough time to wrap along Earth's curvature—exposing where straight-line Cartesian linearization breaks down compared to tight close-proximity formations.
 
 ![Chief-Deputy Formation Initial Conditions. *Diagram generated with Gemini.*](images/simulationsetup.jpg){#fig-simsetup width="80%" fig-align="center"}
 
-SSAPy outputs position and velocity in the Earth Centered Inertial (ECI) frame along with the classical orbital elements, using the definition of the RIC frame 
-above, we can construct a direction cosine matrix to convert our states into the RIC frame. To convert into ROEs, we can use @eq-dim_roe.
+SSAPy outputs each spacecraft's position and velocity in the ECI frame along with the classical orbital elements. Using the RIC basis vectors defined in @eq-Radial–@eq-IN, we construct a direction cosine matrix $\mathbf{C}_{ECI \to RIC} = [\mathbf{\hat{R}},\, \mathbf{\hat{I}},\, \mathbf{\hat{C}}]^T$ to convert relative position into the RIC frame, and apply the Transport Theorem (subtracting $\boldsymbol{\omega}_{RIC} \times \delta\mathbf{r}_{RIC}$, where $\boldsymbol{\omega}_{RIC} = [0,\, 0,\, n]^T$) to convert relative velocity into the rotating frame. To convert into ROEs, we directly evaluate the nonlinear definitions in @eq-ROE and @eq-dim_roe.
 
 Another set of functions will be created to solve for the necessary STMs in order to propagate 
-the covariance forward in time, representing the linear covariance propagation. The uncertainty in this simulation is modeled as GPS sensor noise, 
-allowing us to initialize $P_0$ as a covariance matrix formed from a GPS specification sheet. @eq-P_RTN shows the initial 
-covariances in the RIC frame.
+the covariance forward in time, representing the linear covariance propagation. The uncertainty in this simulation is modeled as carrier-phase differential GPS sensor noise, 
+allowing us to initialize $\mathbf{P}_0$ as a covariance matrix formed from a GPS specification sheet. @eq-P_RTN shows the initial 
+covariances in the RIC frame, with the upper-left $3 \times 3$ position block in $\text{m}^2$ and the lower-right $3 \times 3$ velocity block in $\text{m}^2/\text{s}^2$.
 
 $$
 \mathbf{P}_{0,\text{RIC}} =
 \begin{bmatrix}
 2.560 \times 10^{-4} & 0 & 0 & 0 & 0 & 0 \\
-0 & 4.050 \times 10^{-4} & 0 & 0 & 0 & 0 \\
-0 & 0 & 4.050 \times 10^{-4} & 0 & 0 & 0 \\
+0 & 4.050 \times 10^{-5} & 0 & 0 & 0 & 0 \\
+0 & 0 & 4.050 \times 10^{-5} & 0 & 0 & 0 \\
 0 & 0 & 0 & 1.600 \times 10^{-5} & 0 & 0 \\
 0 & 0 & 0 & 0 & 1.125 \times 10^{-6} & 0 \\
 0 & 0 & 0 & 0 & 0 & 1.125 \times 10^{-6}
 \end{bmatrix}
 $${#eq-P_RTN}
 
-Converting the covariance matrix from the RIC frame into relative orbital elements will require a mapping matrix between both representations, labeled as $\mathbf{M}_{RIC \to ROE}$. 
-In his work, D'amico presents this matrix as:[^4]
+Converting the covariance matrix from the RIC frame into relative orbital elements requires a first-order **linear** mapping matrix (Jacobian) between both representations, labeled as $\mathbf{M}_{RIC \to ROE}$. 
+In his work, D'Amico presents this matrix for a circular Chief orbit as:[^4]
 
 $$
 \mathbf{M}_{RIC \to ROE}(u_c) = \begin{bmatrix}
@@ -49,37 +48,36 @@ $$
 \end{bmatrix}
 $$ {#eq-map_mat}
 
-This mapping matrix is then used in @eq-map to convert from $\mathbf{P}_{0,\text{RIC}}$ to $\mathbf{P}_{0,\text{ROE}}$.
+This linear mapping matrix is then used in @eq-map to transform $\mathbf{P}_{0,\text{RIC}}$ into $\mathbf{P}_{0,\text{ROE}}$:
 
 $$
 \mathbf{P}_{0,\text{ROE}} = \mathbf{M}_{RIC \to ROE}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_{RIC \to ROE}(u_{0,c})^T
 $$ {#eq-map}
 
+Evaluating @eq-map at the Chief's initial argument of latitude ($u_{0,c} = 0$) gives $\mathbf{P}_{0,\text{ROE}}$ in $\text{m}^2$:
+
 $$
 \mathbf{P}_{0,\text{ROE}} =
 \begin{bmatrix}
-3.67765656 & 0 & 3.67663256 & 0 & 0 & 0 \\
-0 & 52.2462351 & 0 & 26.1230973 & 0 & 0 \\
-3.67663256 & 0 & 3.67586456 & 0 & 0 & 0 \\
-0 & 26.1230973 & 0 & 13.0615487 & 0 & 0 \\
-0 & 0 & 0 & 0 & 0.918390140 & 0 \\
-0 & 0 & 0 & 0 & 0 & 4.05000000 \times 10^{-5}
+3.6777 & 0 & 3.6766 & 0 & 0 & 0 \\
+0 & 52.246 & 0 & 26.123 & 0 & 0 \\
+3.6766 & 0 & 3.6759 & 0 & 0 & 0 \\
+0 & 26.123 & 0 & 13.062 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0.9184 & 0 \\
+0 & 0 & 0 & 0 & 0 & 4.050 \times 10^{-5}
 \end{bmatrix}
 $${#eq-P_ROE}
 
 Initializing $\mathbf{P}_{0,\text{ROE}}$ directly from $\mathbf{P}_{0,\text{RIC}}$ ensures that both linear propagators and the Monte Carlo truth 
-model start from the exact same physical uncertainty cloud rather than two unrelated error distributions. Notice that $\mathbf{P}_{0,\text{ROE}}$ in 
+model start from the exact same physical uncertainty cloud rather than two unrelated error distributions. Because the initial GPS errors are centimeter-scale relative to the $\sim 6{,}878\text{ km}$ orbital radius ($\sim 10^{-9}$ relative scale), this linear Jacobian mapping introduces negligible error at $t_0$. Notice that $\mathbf{P}_{0,\text{ROE}}$ in 
 @eq-P_ROE is intentionally non-diagonal: at $u_{0,c} = 0$, radial position ($x$) and in-track velocity ($\dot{y}$) errors simultaneously perturb both the semi-major axis ($a_c\delta a$) and the eccentricity vector ($a_c\delta e_x$), creating strong 
 physical cross-correlations between the orbital elements.
 
-
-The Monte Carlo simulation will involve sampling $N$ initial Deputy states (e.g., $N = 500$) in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$. 
-We convert each sample into inertial position and velocity $(\mathbf{r}, \mathbf{v})$ and propagate them forward in time using the truth model for 100 orbits. Once propagated, 
-we convert those same truth states into both the ROE frame and the RIC frame (anchored to the nominal Chief trajectory). Meanwhile, the initial nominal states and 
-covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) will be propagated forward using @eq-lincov. Using the exact same underlying truth samples for 
-both frames gives us a direct comparison when we overlay the $3\sigma$ covariance bounds on top of the Monte Carlo results to view how well each linear propagator represents the final spread.
-
-
+The Monte Carlo simulation samples $N = 500$ initial Deputy states in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$ (which, at the $\sim 10^{-9}$ initial error scale, represents virtually the same Gaussian cloud in RIC). 
+We convert each sample **nonlinearly** into classical orbital elements and inertial position and velocity $(\mathbf{r}, \mathbf{v})$, then propagate them forward in time using the nonlinear truth model for 100 orbits. Once propagated, 
+we convert those same truth states **nonlinearly** into both the ROE representation and the RIC frame (anchored to the nominal Chief trajectory). Meanwhile, the initial 
+covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) are propagated forward **linearly** using @eq-lincov with their respective STMs, centered on the propagated nominal trajectory. Using the exact same underlying nonlinear truth samples for 
+both representations gives us a direct comparison when we overlay the linear $3\sigma$ covariance bounds on top of the Monte Carlo results to see how well each linear propagator captures the final spread.
 
 
 
