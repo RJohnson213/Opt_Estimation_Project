@@ -46,6 +46,9 @@ rate directly to $\delta\dot{\lambda} = n_d - n_c = \delta n$. For $\delta a > 0
 mean motion ($\delta n < 0$), causing it to drift backward relative to the Chief. Multiplying by $a_c$ and integrating over time yields the secular drift term $-\frac{3}{2}nt$ 
 in $\mathbf{\Phi}_{\text{ROE}}$.
 
+In Cartesian RIC coordinates, linear propagation projects that drift straight along the local tangent axis $\hat{\mathbf{I}}$, ignoring that the true orbit curves downward 
+radially as along-track separation grows—causing the Monte Carlo cloud to bend into a "banana" shape while the linear $3\sigma$ ellipse stays straight. Because ROEs 
+parameterize the state directly in terms of orbital size, phase, and shape ($a_c\delta\boldsymbol{\alpha}$), that same secular drift tracks the curved orbital path naturally.
 
 The constant terms in $\mathbf{\Phi}_{ROE}$ are expected in a two-body simulation where the only modeled force is gravity. We can see that the ROE framework does a 
 really good job at representing what we would expect in a two-body simulation. As a result, the linear covariance propagation using $\mathbf{\Phi}_{ROE}$ is able to track the samples from the 

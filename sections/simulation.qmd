@@ -8,8 +8,10 @@ $$
 $${#eq-two_body}
 
 By building some helper functions, we can allow two satellites to be propagated simultaneously for formation flight. This propagator will represent the 
-truth model, and will be used for the Monte Carlo simulation discussed below. In this simulation, both satellites will be in a circular orbit 500 km above the Earth's surface. 
-We will initialize the Deputy satellite at its nominal state 1 km In-Track behind the Chief in the reference orbit and propagate both satellites for 100 orbits.
+truth model, and will be used for the Monte Carlo simulation discussed below. In this simulation, both satellites will be in a circular orbit 500 km above the Earth's surface. We will 
+initialize the Deputy satellite at its nominal state 1 km In-Track behind the Chief in the reference orbit and propagate both satellites for 100 orbits. This regime is 
+chosen because a 1 km offset satisfies the small-separation assumption ($\|\delta\mathbf{r}\| \ll r_c$) at $t_0$, while a 100-orbit (~6.5-day) horizon gives secular drift from initial semi-major 
+axis uncertainty enough time to wrap along Earth's curvature—exposing where straight-line Cartesian linearization breaks down compared to tight close-proximity formations.
 
 ![Chief-Deputy Formation Initial Conditions. *Diagram generated with Gemini.*](images/simulationsetup.jpg){#fig-simsetup width="80%" fig-align="center"}
 
@@ -64,6 +66,12 @@ $$
 0 & 0 & 0 & 0 & 0 & 4.05000000 \times 10^{-5}
 \end{bmatrix}
 $${#eq-P_ROE}
+
+Initializing $\mathbf{P}_{0,\text{ROE}}$ directly from $\mathbf{P}_{0,\text{RIC}}$ ensures that both linear propagators and the Monte Carlo truth 
+model start from the exact same physical uncertainty cloud rather than two unrelated error distributions. Notice that $\mathbf{P}_{0,\text{ROE}}$ in 
+@eq-P_ROE is intentionally non-diagonal: at $u_{0,c} = 0$, radial position ($x$) and in-track velocity ($\dot{y}$) errors simultaneously perturb both the semi-major axis ($a_c\delta a$) and the eccentricity vector ($a_c\delta e_x$), creating strong 
+physical cross-correlations between the orbital elements.
+
 
 The Monte Carlo simulation will involve sampling N initial Deputy states (e.g. 500) from the distribution $\mathbf{x} \sim \mathcal{N}(\bar{\mathbf{x}}_{0,\text{nom}}, \mathbf{P}_0)$ and then 
 propagating them forward in time using the truth model for 100 orbits. $\bar{\mathbf{x}}_{0,\text{nom}}$ and $\mathbf{P}_0$ will then be propagated forward using @eq-lincov. 
