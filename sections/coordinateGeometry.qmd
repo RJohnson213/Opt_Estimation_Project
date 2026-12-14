@@ -49,8 +49,9 @@ $$
 \end{aligned}
 $$ {#eq-cw}
 
-Where Keplers third law gives us that the mean motion $n_c = \sqrt{\mu / a_c ^ 3}$ with $\mu$ being Earth's gravitational parameter, and $a_c$ is 
-the Chief's semi-major axis, or Chief's radial distance from the center of the Earth when in a circular orbit.
+where mean motion is related to the Chief's semi-major axis $a_c$ via Kepler's third law as $n_c = \sqrt{\mu/a_c^3}$, $\mu$ is Earth's gravitational parameter, 
+and $a_c$ equals the Chief's orbital radius in a circular orbit.
+
 
 By analytically integrating @eq-cw, we can construct the relative state vector $\mathbf{X}_{RIC} = [x, y, z, \dot{x}, \dot{y}, \dot{z}]^T$ and its linear state transition matrix:
 

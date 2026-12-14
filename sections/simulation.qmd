@@ -73,10 +73,12 @@ model start from the exact same physical uncertainty cloud rather than two unrel
 physical cross-correlations between the orbital elements.
 
 
-The Monte Carlo simulation will involve sampling N initial Deputy states (e.g. 500) from the distribution $\mathbf{x} \sim \mathcal{N}(\bar{\mathbf{x}}_{0,\text{nom}}, \mathbf{P}_0)$ and then 
-propagating them forward in time using the truth model for 100 orbits. $\bar{\mathbf{x}}_{0,\text{nom}}$ and $\mathbf{P}_0$ will then be propagated forward using @eq-lincov. 
-The results will then be compared by overlaying the $3\sigma$ covariance bounds from the linear covariance propagator on top of the Monte Carlo results 
-to view how well the covariance does at representing the final spread.  
+The Monte Carlo simulation will involve sampling $N$ initial Deputy states (e.g., $N = 500$) in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$. 
+We convert each sample into inertial position and velocity $(\mathbf{r}, \mathbf{v})$ and propagate them forward in time using the truth model for 100 orbits. Once propagated, 
+we convert those same truth states into both the ROE frame and the RIC frame (anchored to the nominal Chief trajectory). Meanwhile, the initial nominal states and 
+covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) will be propagated forward using Equation 1. Using the exact same underlying truth samples for 
+both frames gives us a direct comparison when we overlay the $3\sigma$ covariance bounds on top of the Monte Carlo results to view how well each linear propagator represents the final spread.
+
 
 
 
