@@ -76,7 +76,7 @@ physical cross-correlations between the orbital elements.
 The Monte Carlo simulation will involve sampling $N$ initial Deputy states (e.g., $N = 500$) in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$. 
 We convert each sample into inertial position and velocity $(\mathbf{r}, \mathbf{v})$ and propagate them forward in time using the truth model for 100 orbits. Once propagated, 
 we convert those same truth states into both the ROE frame and the RIC frame (anchored to the nominal Chief trajectory). Meanwhile, the initial nominal states and 
-covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) will be propagated forward using Equation 1. Using the exact same underlying truth samples for 
+covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) will be propagated forward using @eq-lincov. Using the exact same underlying truth samples for 
 both frames gives us a direct comparison when we overlay the $3\sigma$ covariance bounds on top of the Monte Carlo results to view how well each linear propagator represents the final spread.
 
 
