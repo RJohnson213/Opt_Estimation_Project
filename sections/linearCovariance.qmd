@@ -17,7 +17,7 @@ $$
 $${#eq-lincov}
 
 In this equation, $\mathbf{\Phi}$ represents the state transition matrix, which uses linearized dynamics to propagate state deviations from $t_0$ to $t$. 
-$\mathbf{P}_0$ is the covariance at $t_0$, and $\mathbf{Q}$ represents discrete-time process noise covariance to account for unmodeled forces like $J_2$ or drag, which we set to zero 
+$\mathbf{P}_0$ is the covariance at $t_0$, and $\mathbf{Q}$ represents process noise covariance to account for unmodeled forces like $J_2$ or drag, which we set to zero 
 for this analysis since our truth model is pure two-body gravity. By setting $\mathbf{Q} = \mathbf{0}$, we isolate the linearization error as the only source of discrepancy between @eq-lincov and the Monte Carlo truth.
  @eq-lincov will accurately propagate the covariance forward in time as long as the initial uncertainty is Gaussian and the linearized dynamics 
 in $\mathbf{\Phi}$ closely represent the true system dynamics across the spread of the distribution--ensuring the uncertainty remains Gaussian. When these conditions hold, linear covariance propagation saves time by eliminating the need for large Monte Carlo simulations to analyze the uncertainty bounds.

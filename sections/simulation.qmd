@@ -8,7 +8,7 @@ $$
 $${#eq-two_body}
 
 By building some helper functions, we can allow two satellites to be propagated simultaneously for formation flight. This propagator will represent the 
-truth model, and will be used for the Monte Carlo simulation discussed below. In this simulation, the Chief is initialized in a circular orbit 500 km above Earth's surface ($a_c = 6{,}878.137\text{ km}$, $e_c = 0$, $u_{0,c} = 0$, $i_c = 0$, $\Omega_c = 0$). We 
+truth model, and will be used for the Monte Carlo simulation discussed below. In this simulation, the Chief is initialized in a circular orbit 500 km above Earth's surface ($a_c = 6{,}878.137\text{ km}$, $e_c = 0$, $u_{0,c} = 0$, $i_c = 0.3752$, $\Omega_c = 0$). We 
 initialize the Deputy satellite at its nominal state 1 km behind the Chief along the circular reference orbit ($\bar{\mathbf{X}}_{0,\text{ROE}} = [0,\, -1000,\, 0,\, 0,\, 0,\, 0]^T\text{ m}$) and propagate both satellites for 100 orbits. This regime is 
 chosen because a 1 km offset satisfies the small-separation assumption ($\|\delta\mathbf{r}\| \ll r_c$) at $t_0$, while a 100-orbit (~6.5-day) horizon gives secular drift from initial semi-major 
 axis uncertainty enough time to wrap along Earth's curvature—exposing where straight-line Cartesian linearization breaks down compared to tight close-proximity formations.

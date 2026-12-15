@@ -49,7 +49,7 @@ $$
 \end{aligned}
 $$ {#eq-cw}
 
-where mean motion is related to the Chief's semi-major axis $a_c$ via Kepler's third law as $n_c = \sqrt{\mu/a_c^3}$, $\mu$ is Earth's gravitational parameter, 
+where the mean motion $n_c$ is related to the Chief's semi-major axis $a_c$ via Kepler's third law as $n_c = \sqrt{\mu/a_c^3}$, $\mu$ is Earth's gravitational parameter, 
 and $a_c$ equals the Chief's orbital radius in a circular orbit.
 
 
@@ -121,7 +121,7 @@ $${#eq-dim_roe}
 @eq-dim_roe represents the relative state vector that we will be using in this framework. For this study, the two 
 important components to look at will be $a_c \delta a$ and $a_c \delta \lambda$, which represent the mean (orbit-averaged) 
 Radial and In-Track offsets. It is important to note that while the In-Track component in the RIC frame is literally "forward" or "backward" in space, 
-$a_c \delta \lambda$ represents the curved arc-length pregression along the orbit. We will skip the lengthy derivation and jump straight to $\mathbf{\Phi}_{ROE}$ as developed by D’Amico.[^3]
+$a_c \delta \lambda$ represents the curved arc-length progression along the orbit. We will skip the lengthy derivation and jump straight to $\mathbf{\Phi}_{ROE}$ as developed by D’Amico.[^3]
 This formulation was derived such that it accounts for $J_2$ perturbations (caused by the non-spherical shape of the Earth), making it very useful in Low Earth Orbit (LEO). For the purposes of this study, we will set 
 the $J_2$ terms to zero in our tests to keep the comparison the same with our unperturbed two-body setup, resulting in @eq-ROE_stm.
 
