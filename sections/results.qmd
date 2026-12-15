@@ -16,13 +16,13 @@ are the Monte Carlo samples, and the black line is the nominal trajectory propag
 We will revisit why this happens, but before that, let's look at how the ROE framework performs. @fig-roe_gif shows the same distribution over 100 orbits, but this 
 time represented using ROEs.
 
-![ROE Dispersion Over 100 Orbits.](images/roe_propagation_animation.gif){#fig-roe_gif width="80%" fig-align="center"}
+![ROE Dispersion Over 100 Orbits.](images/roe_propagation_animation_plot.gif){#fig-roe_gif width="80%" fig-align="center"}
 
 Earlier we discussed how a Semi-Major Axis offset will result in an In-Track drift when using ROEs; this is exactly what we see 
 in this figure. Over the 100 orbits, a clear negative correlation develops between Semi-Major Axis ($a_c \delta a$) and $a_c \delta \lambda$—a larger semi-major axis slows the Deputy's mean motion, causing it to drift behind the Chief. Unlike in the RIC frame, the distribution stays Gaussian, and linear covariance 
 propagation in this framework accurately captures the Monte Carlo dispersion, resulting in reliable $3\sigma$ uncertainty bounds. 
 To provide a similar view as before, @fig-roe_time shows the evolution of each component.
 
-![ROE State Evolution.](images/roe_time_history.png){#fig-roe_time width="80%" fig-align="center"}
+![ROE State Evolution.](images/roe_time_history_plot.png){#fig-roe_time width="80%" fig-align="center"}
 
 In @fig-roe_time, five of the six ROEs remain constant while $a_c \delta \lambda$ spreads linearly over time, and all six components remain well-bounded by the linear $3\sigma$ envelopes across all 100 orbits.
