@@ -10,7 +10,7 @@ propagator. Because the Radial row of @eq-phi_cw returns to $[1, 0, 0, 0, 0, 0]$
 2.5 meters radially below the linear $3\sigma$ ellipse. @fig-ric_time provides the full state evolution over the simulation, where the red lines represent the $3\sigma$ bounds from linear covariance propagation, the blue lines 
 are the Monte Carlo samples, and the black line is the nominal trajectory propagated using the true dynamics.
 
-![RIC Frame State Evolution.](images/ric_time_history.png){#fig-ric_time width="80%" fig-align="center"}
+![RIC Frame State Evolution.](images/ric_time_history_plot.png){#fig-ric_time width="80%" fig-align="center"}
 
 @fig-ric_time shows that five of the six RIC components stay well within their linear $3\sigma$ bounds over the 100 orbits, while the Radial position ($x$) diverges dramatically as the Monte Carlo trajectories curve downward outside the flat linear bounds. 
 We will revisit why this happens, but before that, let's look at how the ROE framework performs. @fig-roe_gif shows the same distribution over 100 orbits, but this 
