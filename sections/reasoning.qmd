@@ -22,8 +22,8 @@ Notice how the CW (RIC) containment drops much earlier here than the banana shap
 @fig-containment evaluates the full 6-dimensional state (including velocity states and tight cross-correlations) rather than just the 2-dimensional position projections in the other figures.
 
 Relative Orbital Elements handle linear propagation much better because their parameterization aligns directly with the geometry of an orbit rather than a rotating Cartesian frame. In Cartesian 
-RIC, the In-Track axis $\mathbf{\hat{I}}$ is a straight tangent line fixed to the Chief satellite, so as the Deputy drifts along the orbit, its true path physically curves "downward" in 
-the Radial direction—creating the banana shape while the linear $3\sigma$ ellipse stays straight. In ROEs, $a_c \delta \lambda$ measures arc length along the curved orbit, so orbital curvature is built directly into 
+RIC, the In-Track axis $\mathbf{\hat{I}}$ represents the instantaneous tangential direction of the Chief satellite's orbit and rotates with the RIC frame. As a result, the Deputy's true relative trajectory curves as it drifts along the orbit, 
+while the linearly propagated $3\sigma$ ellipse remains straight. In ROEs, $a_c \delta \lambda$ measures arc length along the curved orbit, so orbital curvature is built directly into 
 the coordinate system rather than showing up as a nonlinear error.
 
 Let's now look at the terms found in @eq-ROE_stm. Earlier, we discussed how the elements of $\mathbf{\Phi}_{ROE}$ are either static or drifting In-Track at a constant rate. The drift term $(\mathbf{\Phi}_{ROE})_{2,1} = -\frac{3}{2}nt$ can be understood 

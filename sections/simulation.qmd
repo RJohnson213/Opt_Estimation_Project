@@ -68,10 +68,9 @@ $$
 \end{bmatrix}
 $${#eq-P_ROE}
 
-Initializing $\mathbf{P}_{0,\text{ROE}}$ directly from $\mathbf{P}_{0,\text{RIC}}$ ensures that both linear propagators and the Monte Carlo truth 
-model start from the exact same physical uncertainty cloud rather than two unrelated error distributions. Because the initial GPS errors are centimeter-scale relative to the $\sim 6{,}878\text{ km}$ orbital radius ($\sim 10^{-9}$ relative scale), this linear Jacobian mapping introduces negligible error at $t_0$. Notice that $\mathbf{P}_{0,\text{ROE}}$ in 
-@eq-P_ROE is intentionally non-diagonal: at $u_{0,c} = 0$, radial position ($x$) and in-track velocity ($\dot{y}$) errors simultaneously perturb both the semi-major axis ($a_c\delta a$) and the eccentricity vector ($a_c\delta e_x$), creating strong 
-physical cross-correlations between the orbital elements.
+Initializing $\mathbf{P}_{0,\text{ROE}}$ directly from $\mathbf{P}_{0,\text{RIC}}$ allows both linear propagators and the Monte Carlo truth model to start from approximately equivalent physical uncertainty distributions rather than two unrelated error distributions. Because the initial GPS errors are centimeter-scale 
+relative to the $\sim 6{,}878\text{ km}$ orbital radius ($\sim 10^{-9}$ relative scale), the first-order Jacobian mapping provides a very close approximation at $t_0$. Notice that $\mathbf{P}_{0,\text{ROE}}$ in @eq-P_ROE is intentionally non-diagonal: at $u_{0,c} = 0$, radial position ($x$) and in-track velocity ($\dot{y}$) 
+errors simultaneously perturb both the semi-major axis ($a_c\delta a$) and the eccentricity vector ($a_c\delta e_x$), creating strong physical cross-correlations between the orbital elements. These correlations arise because the Jacobian transformation maps individual RIC position and velocity errors into multiple ROE components.
 
 The Monte Carlo simulation samples $N = 500$ initial Deputy states in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$ (which, at the $\sim 10^{-9}$ initial error scale, represents virtually the same Gaussian cloud in RIC). 
 We convert each sample **nonlinearly** into classical orbital elements and inertial position and velocity $(\mathbf{r}, \mathbf{v})$, then propagate them forward in time using the nonlinear truth model for 100 orbits. Once propagated, 
