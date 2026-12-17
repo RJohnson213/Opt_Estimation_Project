@@ -45,7 +45,7 @@ Differentiating $\delta\lambda = (u_d - u_c) + (\Omega_d - \Omega_c)\cos i_c$ fr
 the orbital orientation remains fixed ($\dot{\omega} = \dot{\Omega} = \dot{i} = 0$) and mean anomaly advances at $\dot{M} = n$—reduces the relative mean longitude rate 
 to $\delta\dot{\lambda} = n_d - n_c \approx \delta n = -\frac{3}{2}n\delta a$. For $\delta a > 0$, the Deputy orbits at a higher altitude with a longer period and slower 
 mean motion ($\delta n < 0$), causing it to drift backward relative to the Chief. Multiplying by $a_c$ gives the linearized drift rate $a_c \delta\dot{\lambda} \approx -\frac{3}{2}n(a_c \delta a)$, 
-and integrating over time yields the secular drift term $-\frac{3}{2}nt(a_c \delta a)$ captured by @eq-P_ROE.
+and integrating over time yields the secular drift term $-\frac{3}{2}nt(a_c \delta a)$ captured by @eq-ROE_stm.
 
 Meanwhile, the five static diagonal entries in @eq-ROE_stm reflect exact conservation of orbital size, shape, and orientation in an unperturbed two-body problem where gravity is the only modeled force. Together 
 with the near-linear along-track drift along the curved orbit, this explains why $\mathbf{\Phi}_{ROE}$ tracks the underlying two-body physics so closely—allowing linear covariance propagation to stay locked onto the Monte Carlo cloud across all 100 orbits.
