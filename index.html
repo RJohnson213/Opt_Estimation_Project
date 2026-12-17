@@ -261,7 +261,7 @@ Figure&nbsp;4: Chief-Deputy Formation Initial Conditions. <em>Diagram generated 
 </figcaption>
 </figure>
 </div>
-<p>SSAPy outputs each spacecraft’s position and velocity in the ECI frame along with the classical orbital elements. Using the RIC basis vectors defined in <a href="#eq-Radial" class="quarto-xref">Equation&nbsp;2</a>–<a href="#eq-IN" class="quarto-xref">Equation&nbsp;4</a>, we construct a direction cosine matrix <span class="math inline">\(\mathbf{C}_{\text{ECI \to RIC}} = [\mathbf{\hat{R}},\, \mathbf{\hat{I}},\, \mathbf{\hat{C}}]^T\)</span> to convert relative position into the RIC frame, and apply the Transport Theorem (subtracting <span class="math inline">\(\boldsymbol{\omega}_\text{RIC} \times \delta\mathbf{r}_\text{RIC}\)</span>, where <span class="math inline">\(\boldsymbol{\omega}_\text{RIC} = [0,\, 0,\, n]^T\)</span>) to convert relative velocity into the rotating frame. To convert into ROEs, we directly evaluate the nonlinear definitions in <a href="#eq-ROE" class="quarto-xref">Equation&nbsp;7</a> and <a href="#eq-dim_roe" class="quarto-xref">Equation&nbsp;8</a>.</p>
+<p>SSAPy outputs each spacecraft’s position and velocity in the ECI frame along with the classical orbital elements. Using the RIC basis vectors defined in <a href="#eq-Radial" class="quarto-xref">Equation&nbsp;2</a>–<a href="#eq-IN" class="quarto-xref">Equation&nbsp;4</a>, we construct a direction cosine matrix <span class="math inline">\(\mathbf{C}_{\text{ECI} \to \text{RIC}} = [\mathbf{\hat{R}},\, \mathbf{\hat{I}},\, \mathbf{\hat{C}}]^T\)</span> to convert relative position into the RIC frame, and apply the Transport Theorem (subtracting <span class="math inline">\(\boldsymbol{\omega}_\text{RIC} \times \delta\mathbf{r}_\text{RIC}\)</span>, where <span class="math inline">\(\boldsymbol{\omega}_\text{RIC} = [0,\, 0,\, n]^T\)</span>) to convert relative velocity into the rotating frame. To convert into ROEs, we directly evaluate the nonlinear definitions in <a href="#eq-ROE" class="quarto-xref">Equation&nbsp;7</a> and <a href="#eq-dim_roe" class="quarto-xref">Equation&nbsp;8</a>.</p>
 <p>Another set of functions will be created to solve for the necessary STMs in order to propagate the covariance forward in time, representing the linear covariance propagation. The uncertainty in this simulation is modeled as carrier-phase differential GPS (RTK) sensor noise, with position variances derived from the JAVAD TR-2S LEO specification sheet<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> at a 1 km<br>
 baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm and horizontal error of 0.9 cm split equally in variance between in-track and cross-track, giving ~6.4 mm per axis), paired with representative millimeter-per-second velocity uncertainties (4.0 mm/s radial and ~1.06 mm/s in-track/cross-track). <a href="#eq-P_RTN" class="quarto-xref">Equation&nbsp;11</a> shows the resulting initial covariance matrix <span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span>, with the upper-left <span class="math inline">\(3 \times 3\)</span> position block in <span class="math inline">\(\text{m}^2\)</span> and the lower-right <span class="math inline">\(3 \times 3\)</span> velocity block in <span class="math inline">\(\text{m}^2/\text{s}^2\)</span>.</p>
 <p><span id="eq-P_RTN"><span class="math display">\[
@@ -275,9 +275,9 @@ baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm an
 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1.125 \times 10^{-6}
 \end{bmatrix}
 \tag{11}\]</span></span></p>
-<p>Converting the covariance matrix from the RIC frame into relative orbital elements requires a first-order <strong>linear</strong> mapping matrix (Jacobian) between both representations, labeled as <span class="math inline">\(\mathbf{M}_{\text{RIC \to ROE}}\)</span>. In his work, D’Amico presents this matrix for a circular Chief orbit as:<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Converting the covariance matrix from the RIC frame into relative orbital elements requires a first-order <strong>linear</strong> mapping matrix (Jacobian) between both representations, labeled as <span class="math inline">\(\mathbf{M}_{\text{ECI} \to \text{RIC}}\)</span>. In his work, D’Amico presents this matrix for a circular Chief orbit as:<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 <p><span id="eq-map_mat"><span class="math display">\[
-\mathbf{M}_{\text{RIC \to ROE}}(u_c) = \begin{bmatrix}
+\mathbf{M}_{\text{ECI} \to \text{RIC}}(u_c) = \begin{bmatrix}
 4 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2}{n} &amp; 0 \\
 0 &amp; 1 &amp; 0 &amp; -\frac{2}{n} &amp; 0 &amp; 0 \\
 3\cos u_c &amp; 0 &amp; 0 &amp; \frac{1}{n}\sin u_c &amp; \frac{2}{n}\cos u_c &amp; 0 \\
@@ -288,7 +288,7 @@ baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm an
 \tag{12}\]</span></span></p>
 <p>This linear mapping matrix is then used in <a href="#eq-map" class="quarto-xref">Equation&nbsp;13</a> to transform <span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span> into <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span>:</p>
 <p><span id="eq-map"><span class="math display">\[
-\mathbf{P}_{0,\text{ROE}} = \mathbf{M}_{\text{RIC \to ROE}}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_{\text{RIC \to ROE}}(u_{0,c})^T
+\mathbf{P}_{0,\text{ROE}} = \mathbf{M}_{\text{ECI} \to \text{RIC}}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_{\text{ECI} \to \text{RIC}}(u_{0,c})^T
 \tag{13}\]</span></span></p>
 <p>Evaluating <a href="#eq-map" class="quarto-xref">Equation&nbsp;13</a> at the Chief’s initial argument of latitude (<span class="math inline">\(u_{0,c} = 0\)</span>) gives <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span> in <span class="math inline">\(\text{m}^2\)</span>:</p>
 <p><span id="eq-P_ROE"><span class="math display">\[
