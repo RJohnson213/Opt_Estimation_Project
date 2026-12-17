@@ -10,13 +10,13 @@ bends into a "banana" shape. This is why we see the Radial divergence in @fig-ri
 true path curves downward in the Radial direction. @fig-ric_2 shows the distribution of the propagated states in a formation with only a 10 m initial separation. 
 Because the Deputy starts much closer to the Chief's linearization point, we can see that the nonlinear terms don't have a noticeable effect until later in the simulation, which is what we would expect.
 
-![Radial/In-Track Dispersion Over 30 Orbits (10 m Initial Separation).](images/ric_frame_propagation_animation2.gif){#fig-ric_2 width="80%" fig-align="center"}
+![Radial/In-Track Dispersion Over 100 Orbits (10 m Initial Separation).](images/ric_frame_2gif.gif){#fig-ric_2 width="80%" fig-align="center"}
 
 To quantify how accurately each model bounds the true uncertainty over time, we calculate the squared Mahalanobis distance, 
-$d_M^2 = (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})^T \mathbf{P}^{-1} (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})$, for each Monte Carlo sample after every orbit. For a true 6D Gaussian distribution, $d_M^2$ follows a chi-squared distribution with 6 degrees of freedom ($\chi_6^2$), so roughly $99.7\%$ of the samples should fall inside the corresponding 6D confidence ellipsoid ($d_M^2 \le \chi^2_{6,\,0.997} \approx 19.81$, matching the 1D $3\sigma$ probability). 
-To isolate covariance distortion from mean-propagation error, we evaluate deviations relative to the nonlinear nominal trajectory ($\bar{\mathbf{X}} = \bar{\mathbf{X}}_{\text{true}}$). @fig-containment shows that the ROE framework holds steady near the theoretical $99.7\%$ bound over the 30-orbit window for both a 10 m and 1 km separation, while the CW (RIC) framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
+$d_M^2 = (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})^T \mathbf{P}^{-1} (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})$, for each Monte Carlo sample after every orbit. For a true 6D Gaussian distribution, $d_M^2$ follows a chi-squared distribution with 6 degrees of freedom ($\chi_6^2$), so roughly $99.7\%$ of the samples should fall inside the corresponding 6D confidence ellipsoid ($d_M^2 \le \chi^2_{6,\,0.997} \approx 19.80$, matching the 1D $3\sigma$ probability). 
+To isolate covariance distortion from mean-propagation error, we evaluate deviations relative to the nonlinear nominal trajectory ($\bar{\mathbf{X}} = \bar{\mathbf{X}}_{\text{true}}$). @fig-containment shows that the ROE framework holds steady near the theoretical $99.7\%$ bound over the 100-orbit window for both a 10 m and 1 km separation (with minor finite-sample fluctuations expected since $N = 500$ predicts only $\sim 1.5$ outliers), while the CW (RIC) framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
 
-![Linear model accuracy.](images/containment.png){#fig-containment width="80%" fig-align="center"}
+![Linear model accuracy.](images/containment_3.png){#fig-containment width="80%" fig-align="center"}
 
 Notice how the CW (RIC) containment drops much earlier here than the banana shape appears in @fig-ric_gif and @fig-ric_2. This is because 
 @fig-containment evaluates the full 6-dimensional state (including velocity states and tight cross-correlations) rather than just the 2-dimensional position projections in the other figures.
@@ -42,10 +42,10 @@ $$
 $$
 
 Differentiating $\delta\lambda = (u_d - u_c) + (\Omega_d - \Omega_c)\cos i_c$ from @eq-ROE with respect to time under unperturbed two-body dynamics—where 
-the orbital orientation remains fixed ($\dot{\omega} = \dot{\Omega} = \dot{i} = 0$) and mean anomaly advances at $\dot{M} = n$—reduces the relative mean longitude 
-rate directly to $\delta\dot{\lambda} = n_d - n_c = \delta n = -\frac{3}{2} n \delta a$. For $\delta a > 0$, the Deputy orbits at a higher altitude with a longer period and slower 
-mean motion ($\delta n < 0$), causing it to drift backward relative to the Chief. Multiplying by $a_c$ gives $a_c\delta\dot{\lambda} = -\frac{3}{2}n(a_c\delta a)$, and integrating over time yields the secular drift term $-\frac{3}{2}nt(a_c\delta a)$ 
-captured by @eq-ROE_stm.
+the orbital orientation remains fixed ($\dot{\omega} = \dot{\Omega} = \dot{i} = 0$) and mean anomaly advances at $\dot{M} = n$—reduces the relative mean longitude rate 
+to $\delta\dot{\lambda} = n_d - n_c \approx \delta n = -\frac{3}{2}n\delta a$. For $\delta a > 0$, the Deputy orbits at a higher altitude with a longer period and slower 
+mean motion ($\delta n < 0$), causing it to drift backward relative to the Chief. Multiplying by $a_c$ gives the linearized drift rate $a_c \delta\dot{\lambda} \approx -\frac{3}{2}n(a_c \delta a)$, 
+and integrating over time yields the secular drift term $-\frac{3}{2}nt(a_c \delta a)$ captured by @eq-P_ROE.
 
 Meanwhile, the five static diagonal entries in @eq-ROE_stm reflect exact conservation of orbital size, shape, and orientation in an unperturbed two-body problem where gravity is the only modeled force. Together 
 with the near-linear along-track drift along the curved orbit, this explains why $\mathbf{\Phi}_{ROE}$ tracks the underlying two-body physics so closely—allowing linear covariance propagation to stay locked onto the Monte Carlo cloud across all 100 orbits.

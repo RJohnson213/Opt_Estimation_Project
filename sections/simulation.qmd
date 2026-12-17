@@ -1,7 +1,7 @@
 ## Simulation
 
-Let's now discuss how we will simulate relative motion between the Chief and Deputy. Python has a library called SSAPy, which allows us 
-to model satellites in orbit using the nonlinear two-body dynamics equation shown below.
+Let's now discuss how we will simulate relative motion between the Chief and Deputy. Python has a library called [SSAPy](https://github.com/LLNL/SSAPy), which allows us to analytically 
+propagate satellites in orbit under the nonlinear two-body dynamics equation shown below.
 
 $$
 \ddot{\mathbf{r}} = -\frac{\mu}{r^3}\mathbf{r}
@@ -18,9 +18,9 @@ axis uncertainty enough time to wrap along Earth's curvature—exposing where st
 SSAPy outputs each spacecraft's position and velocity in the ECI frame along with the classical orbital elements. Using the RIC basis vectors defined in @eq-Radial–@eq-IN, we construct a direction cosine matrix $\mathbf{C}_{ECI \to RIC} = [\mathbf{\hat{R}},\, \mathbf{\hat{I}},\, \mathbf{\hat{C}}]^T$ to convert relative position into the RIC frame, and apply the Transport Theorem (subtracting $\boldsymbol{\omega}_{RIC} \times \delta\mathbf{r}_{RIC}$, where $\boldsymbol{\omega}_{RIC} = [0,\, 0,\, n]^T$) to convert relative velocity into the rotating frame. To convert into ROEs, we directly evaluate the nonlinear definitions in @eq-ROE and @eq-dim_roe.
 
 Another set of functions will be created to solve for the necessary STMs in order to propagate 
-the covariance forward in time, representing the linear covariance propagation. The uncertainty in this simulation is modeled as carrier-phase differential GPS sensor noise, 
-allowing us to initialize $\mathbf{P}_0$ as a covariance matrix formed from a GPS specification sheet. @eq-P_RTN shows the initial 
-covariances in the RIC frame, with the upper-left $3 \times 3$ position block in $\text{m}^2$ and the lower-right $3 \times 3$ velocity block in $\text{m}^2/\text{s}^2$.
+the covariance forward in time, representing the linear covariance propagation. The uncertainty in this simulation is modeled as carrier-phase differential GPS (RTK) sensor noise, with position variances derived from the JAVAD TR-2S LEO specification sheet[^5] at a $1\text{ km}$ 
+baseline ($1\sigma$ radial error of $1.6\text{ cm}$ and horizontal error of $0.9\text{ cm}$ split equally between in-track and cross-track, giving $\approx 6.4\text{ mm}$ per axis), paired with representative millimeter-per-second velocity uncertainties ($4.0\text{ mm/s}$ radial and $\approx 1.06\text{ mm/s}$ in-track/cross-track). 
+@eq-P_RTN shows the resulting initial covariance matrix $\mathbf{P}_{0,\text{RIC}}$, with the upper-left $3 \times 3$ position block in $\text{m}^2$ and the lower-right $3 \times 3$ velocity block in $\text{m}^2/\text{s}^2$.
 
 $$
 \mathbf{P}_{0,\text{RIC}} =
@@ -68,11 +68,12 @@ $$
 \end{bmatrix}
 $${#eq-P_ROE}
 
-Initializing $\mathbf{P}_{0,\text{ROE}}$ directly from $\mathbf{P}_{0,\text{RIC}}$ allows both linear propagators and the Monte Carlo truth model to start from approximately equivalent physical uncertainty distributions rather than two unrelated error distributions. Because the initial GPS errors are centimeter-scale 
-relative to the $\sim 6{,}878\text{ km}$ orbital radius ($\sim 10^{-9}$ relative scale), the first-order Jacobian mapping provides a very close approximation at $t_0$. Notice that $\mathbf{P}_{0,\text{ROE}}$ in @eq-P_ROE is intentionally non-diagonal: at $u_{0,c} = 0$, radial position ($x$) and in-track velocity ($\dot{y}$) 
-errors simultaneously perturb both the semi-major axis ($a_c\delta a$) and the eccentricity vector ($a_c\delta e_x$), creating strong physical cross-correlations between the orbital elements. These correlations arise because the Jacobian transformation maps individual RIC position and velocity errors into multiple ROE components.
+Initializing $\mathbf{P}_{0,\text{ROE}}$ directly from $\mathbf{P}_{0,\text{RIC}}$ allows both linear propagators and the Monte Carlo truth model to start from approximately equivalent physical uncertainty distributions rather than two unrelated error distributions. Because the initial position errors ($\sim 10^{-9}$ of $a_c$), 
+velocity-induced ROE uncertainties ($\sim 10^{-6}$ of $a_c$), and $1\text{ km}$ nominal separation ($\sim 1.5 \times 10^{-4}\text{ rad}$) are all very small, the first-order Jacobian mapping provides a close approximation at $t_0$. Notice that $\mathbf{P}_{0,\text{ROE}}$ in @eq-P_ROE is intentionally non-diagonal: at $u_{0,c} = 0$, 
+radial position ($x$) and in-track velocity ($\dot{y}$) errors simultaneously perturb both the semi-major axis ($a_c\delta a$) and the eccentricity vector ($a_c\delta e_x$), while radial velocity ($\dot{x}$) errors simultaneously perturb both $a_c\delta\lambda$ and $a_c\delta e_y$, creating strong physical cross-correlations between the orbital elements. 
+These correlations arise because the Jacobian transformation maps individual RIC position and velocity errors into multiple ROE components.
 
-The Monte Carlo simulation samples $N = 500$ initial Deputy states in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$ (which, at the $\sim 10^{-9}$ initial error scale, represents virtually the same Gaussian cloud in RIC). 
+The Monte Carlo simulation samples $N = 500$ initial Deputy states in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$ (which, given these small initial error and separation scales, represents virtually the same Gaussian cloud in RIC). 
 We convert each sample **nonlinearly** into classical orbital elements and inertial position and velocity $(\mathbf{r}, \mathbf{v})$, then propagate them forward in time using the nonlinear truth model for 100 orbits. Once propagated, 
 we convert those same truth states **nonlinearly** into both the ROE representation and the RIC frame (anchored to the nominal Chief trajectory). Meanwhile, the initial 
 covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) are propagated forward **linearly** using @eq-lincov with their respective STMs, centered on the propagated nominal trajectory. Using the exact same underlying nonlinear truth samples for 
