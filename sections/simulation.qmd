@@ -34,11 +34,11 @@ $$
 \end{bmatrix}
 $${#eq-P_RTN}
 
-Converting the covariance matrix from the RIC frame into relative orbital elements requires a first-order **linear** mapping matrix (Jacobian) between both representations, labeled as $\mathbf{M}_{\text{ECI} \to \text{RIC}}$. 
+Converting the covariance matrix from the RIC frame into relative orbital elements requires a first-order **linear** mapping matrix (Jacobian) between both representations, labeled as $\mathbf{M}_{\text{RIC} \to \text{ROE}}$. 
 In his work, D'Amico presents this matrix for a circular Chief orbit as:[^4]
 
 $$
-\mathbf{M}_{\text{ECI} \to \text{RIC}}(u_c) = \begin{bmatrix}
+\mathbf{M}_{\text{RIC} \to \text{ROE}}(u_c) = \begin{bmatrix}
 4 & 0 & 0 & 0 & \frac{2}{n} & 0 \\
 0 & 1 & 0 & -\frac{2}{n} & 0 & 0 \\
 3\cos u_c & 0 & 0 & \frac{1}{n}\sin u_c & \frac{2}{n}\cos u_c & 0 \\
@@ -51,7 +51,7 @@ $$ {#eq-map_mat}
 This linear mapping matrix is then used in @eq-map to transform $\mathbf{P}_{0,\text{RIC}}$ into $\mathbf{P}_{0,\text{ROE}}$:
 
 $$
-\mathbf{P}_{0,\text{ROE}} = \mathbf{M}_{\text{ECI} \to \text{RIC}}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_{\text{ECI} \to \text{RIC}}(u_{0,c})^T
+\mathbf{P}_{0,\text{ROE}} = \mathbf{M}_{\text{RIC} \to \text{ROE}}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_{\text{RIC} \to \text{ROE}}(u_{0,c})^T
 $$ {#eq-map}
 
 Evaluating @eq-map at the Chief's initial argument of latitude ($u_{0,c} = 0$) gives $\mathbf{P}_{0,\text{ROE}}$ in $\text{m}^2$:

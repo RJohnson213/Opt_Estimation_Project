@@ -26,7 +26,7 @@ RIC, the In-Track axis $\mathbf{\hat{I}}$ represents the instantaneous tangentia
 while the linearly propagated $3\sigma$ ellipse remains straight. In ROEs, $a_c \delta \lambda$ measures arc length along the curved orbit, so orbital curvature is built directly into 
 the coordinate system rather than showing up as a nonlinear error.
 
-Let's now look at the terms found in @eq-ROE_stm. Earlier, we discussed how the elements of $\mathbf{\Phi}_{ROE}$ are either static or drifting In-Track at a constant rate. The drift term $(\mathbf{\Phi}_{ROE})_{2,1} = -\frac{3}{2}nt$ can be understood 
+Let's now look at the terms found in @eq-ROE_stm. Earlier, we discussed how the elements of $\mathbf{\Phi}_\text{ROE}$ are either static or drifting In-Track at a constant rate. The drift term $(\mathbf{\Phi}_{\text{ROE}})_{2,1} = -\frac{3}{2}nt$ can be understood 
 by looking into Kepler's third law, which says that a spacecraft's orbital period $T$ scales with its semi-major axis according to:
 
 $$
@@ -48,4 +48,4 @@ mean motion ($\delta n < 0$), causing it to drift backward relative to the Chief
 and integrating over time yields the secular drift term $-\frac{3}{2}nt(a_c \delta a)$ captured by @eq-ROE_stm.
 
 Meanwhile, the five static diagonal entries in @eq-ROE_stm reflect exact conservation of orbital size, shape, and orientation in an unperturbed two-body problem where gravity is the only modeled force. Together 
-with the near-linear along-track drift along the curved orbit, this explains why $\mathbf{\Phi}_{ROE}$ tracks the underlying two-body physics so closely—allowing linear covariance propagation to stay locked onto the Monte Carlo cloud across all 100 orbits.
+with the near-linear along-track drift along the curved orbit, this explains why $\mathbf{\Phi}_\text{ROE}$ tracks the underlying two-body physics so closely—allowing linear covariance propagation to stay locked onto the Monte Carlo cloud across all 100 orbits.
