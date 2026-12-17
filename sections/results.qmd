@@ -18,8 +18,8 @@ time represented using ROEs.
 
 ![ROE Dispersion Over 100 Orbits.](images/roe_propagation_animation_plot.gif){#fig-roe_gif width="80%" fig-align="center"}
 
-Earlier we discussed how a Semi-Major Axis offset will result in an In-Track drift when using ROEs; this is exactly what we see 
-in this figure. Over the 100 orbits, a clear negative correlation develops between the relative Semi-Major Axis ($a_c \delta a$) and the relative mean longitude $a_c \delta \lambda$—a larger semi-major axis slows the Deputy's mean motion, causing it to drift behind the Chief. Unlike in the RIC frame, the distribution remains well approximated by a Gaussian distribution throughout the simulation, 
+Earlier we discussed how a semi-major axis offset will result in an In-Track drift when using ROEs; this is exactly what we see 
+in this figure. Over the 100 orbits, a clear negative correlation develops between the relative semi-major axis ($a_c \delta a$) and the relative mean longitude ($a_c \delta \lambda$)—a larger semi-major axis slows the Deputy's mean motion, causing it to drift behind the Chief. Unlike in the RIC frame, the distribution remains well approximated by a Gaussian distribution throughout the simulation, 
 and linear covariance propagation in this framework accurately captures the Monte Carlo dispersion, resulting in reliable $3\sigma$ uncertainty bounds. 
 To provide a similar view as before, @fig-roe_time shows the evolution of each component.
 

@@ -7,7 +7,7 @@ covariance reduces to variance and represents how "wide" the bell curve is, wher
 With this in mind, let's look at a scenario involving two satellites in formation flight. Let's call the satellite being followed the "Chief" and the following satellite the "Deputy". In this 
 scenario we will assume the state of the Chief satellite is perfectly known, while the Deputy has some covariance associated with its state estimate as seen in @fig-formation. 
 
-![Chief-Deputy formation flight geometry. *Diagram generated with Gemini.*](images/formation_flight.jpg){#fig-formation width="80%" fig-align="center"}
+![Chief-Deputy Formation Flight Geometry. *Diagram generated with Gemini.*](images/formation_flight.jpg){#fig-formation width="80%" fig-align="center"}
 
 As the two satellites progress in their orbits, the covariance can also be propagated forward to show the uncertainty in the Deputy's state over time using linear covariance propagation. 
 @eq-lincov is the equation used for performing this propagation.

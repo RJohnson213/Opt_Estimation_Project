@@ -119,7 +119,7 @@ window.Quarto = {
 <img src="images/formation_flight.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-formation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Chief-Deputy formation flight geometry. <em>Diagram generated with Gemini.</em>
+Figure&nbsp;1: Chief-Deputy Formation Flight Geometry. <em>Diagram generated with Gemini.</em>
 </figcaption>
 </figure>
 </div>
@@ -170,9 +170,9 @@ Figure&nbsp;2: Chief-Deputy RIC Frame Geometry. <em>Diagram generated with Gemin
 \end{aligned}
 \tag{5}\]</span></span></p>
 <p>where the mean motion <span class="math inline">\(n_c\)</span> is related to the Chief’s semi-major axis <span class="math inline">\(a_c\)</span> via Kepler’s third law as <span class="math inline">\(n_c = \sqrt{\mu/a_c^3}\)</span>, <span class="math inline">\(\mu\)</span> is Earth’s gravitational parameter, and <span class="math inline">\(a_c\)</span> equals the Chief’s orbital radius in a circular orbit.</p>
-<p>By analytically integrating <a href="#eq-cw" class="quarto-xref">Equation&nbsp;5</a>—setting <span class="math inline">\(t_0 = 0\)</span> and writing <span class="math inline">\(n \equiv n_c\)</span> for brevity—we can construct the relative state vector <span class="math inline">\(\mathbf{X}_{RIC} = [x, y, z, \dot{x}, \dot{y}, \dot{z}]^T\)</span> and its linear state transition matrix:</p>
+<p>By analytically integrating <a href="#eq-cw" class="quarto-xref">Equation&nbsp;5</a>—setting <span class="math inline">\(t_0 = 0\)</span> and writing <span class="math inline">\(n \equiv n_c\)</span> for brevity—we can construct the relative state vector <span class="math inline">\(\mathbf{X}_\text{RIC} = [x, y, z, \dot{x}, \dot{y}, \dot{z}]^T\)</span> and its linear state transition matrix:</p>
 <p><span id="eq-phi_cw"><span class="math display">\[
-  \mathbf{\Phi}_{RIC}(t) = \begin{bmatrix}
+  \mathbf{\Phi}_\text{RIC}(t) = \begin{bmatrix}
   4 - 3 \cos(nt) &amp; 0 &amp; 0 &amp; \frac{1}{n}\sin(nt) &amp; \frac{2}{n} (1 - \cos(nt)) &amp; 0 \\
   6(\sin(nt) - nt) &amp; 1 &amp; 0 &amp; \frac{2}{n} (\cos(nt) - 1) &amp; \frac{1}{n} (4\sin(nt) - 3nt) &amp; 0 \\
   0 &amp; 0 &amp; \cos(nt) &amp; 0 &amp; 0 &amp; \frac{1}{n} \sin(nt) \\
@@ -192,11 +192,11 @@ Figure&nbsp;2: Chief-Deputy RIC Frame Geometry. <em>Diagram generated with Gemin
 <img src="images/coe.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-coe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Classical orbital elements. <em>Diagram generated with Gemini.</em>
+Figure&nbsp;3: Classical Orbital Elements. <em>Diagram generated with Gemini.</em>
 </figcaption>
 </figure>
 </div>
-<p>Just like how the Deputy’s location in the RIC frame can be defined by <span class="math inline">\(\mathbf{X}_{RIC}\)</span>, it can also be represented by some difference in orbital elements. There are many different Relative Orbital Element sets but we will focus on the set developed by D’Amico, shown in <a href="#eq-ROE" class="quarto-xref">Equation&nbsp;7</a>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Just like how the Deputy’s location in the RIC frame can be defined by <span class="math inline">\(\mathbf{X}_\text{RIC}\)</span>, it can also be represented by some difference in orbital elements. There are many different Relative Orbital Element sets but we will focus on the set developed by D’Amico, shown in <a href="#eq-ROE" class="quarto-xref">Equation&nbsp;7</a>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <p><span id="eq-ROE"><span class="math display">\[
 \delta \boldsymbol{\alpha} =
   \begin{bmatrix}
@@ -219,7 +219,7 @@ Figure&nbsp;3: Classical orbital elements. <em>Diagram generated with Gemini.</e
 \tag{7}\]</span></span></p>
 <p>where the subscript <span class="math inline">\(d\)</span> denotes the Deputy, <span class="math inline">\(u = M + \omega\)</span> is the mean argument of latitude with mean anomaly <span class="math inline">\(M\)</span> (equivalent to <span class="math inline">\(\nu\)</span> in a circular orbit), and <span class="math inline">\(e_x = e\cos\omega\)</span> and <span class="math inline">\(e_y = e\sin\omega\)</span> are the components of the eccentricity vector in the orbital plane. D’Amico takes this approach one step farther by dimensionalizing these elements by <span class="math inline">\(a_c\)</span>.</p>
 <p><span id="eq-dim_roe"><span class="math display">\[
-  \mathbf{X}_{ROE} = a_c \delta \boldsymbol{\alpha}
+  \mathbf{X}_\text{ROE} = a_c \delta \boldsymbol{\alpha}
   =
   \begin{bmatrix}
       a_c \delta a \\
@@ -230,9 +230,9 @@ Figure&nbsp;3: Classical orbital elements. <em>Diagram generated with Gemini.</e
       a_c \delta i_y
   \end{bmatrix}
 \tag{8}\]</span></span></p>
-<p><a href="#eq-dim_roe" class="quarto-xref">Equation&nbsp;8</a> represents the relative state vector that we will be using in this framework. For this study, the two important components to look at will be <span class="math inline">\(a_c \delta a\)</span> and <span class="math inline">\(a_c \delta \lambda\)</span>, which represent the mean (orbit-averaged) Radial and In-Track offsets. It is important to note that while the In-Track component in the RIC frame is literally “forward” or “backward” in space, <span class="math inline">\(a_c \delta \lambda\)</span> represents the curved arc-length progression along the orbit. We will skip the lengthy derivation and jump straight to <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> as developed by D’Amico.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> This formulation was derived such that it accounts for <span class="math inline">\(J_2\)</span> perturbations (caused by the non-spherical shape of the Earth), making it very useful in Low Earth Orbit (LEO). For the purposes of this study, we will set the <span class="math inline">\(J_2\)</span> terms to zero in our tests to keep the comparison the same with our unperturbed two-body setup, resulting in <a href="#eq-ROE_stm" class="quarto-xref">Equation&nbsp;9</a>.</p>
+<p><a href="#eq-dim_roe" class="quarto-xref">Equation&nbsp;8</a> represents the relative state vector that we will be using in this framework. For this study, the two important components to look at will be <span class="math inline">\(a_c \delta a\)</span> and <span class="math inline">\(a_c \delta \lambda\)</span>, which represent the mean (orbit-averaged) Radial and In-Track offsets. It is important to note that while the In-Track component in the RIC frame is literally “forward” or “backward” in space, <span class="math inline">\(a_c \delta \lambda\)</span> represents the curved arc-length progression along the orbit. We will skip the lengthy derivation and jump straight to <span class="math inline">\(\mathbf{\Phi}_\text{ROE}\)</span> as developed by D’Amico.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> This formulation was derived such that it accounts for <span class="math inline">\(J_2\)</span> perturbations (caused by the non-spherical shape of the Earth), making it very useful in Low Earth Orbit (LEO). For the purposes of this study, we will set the <span class="math inline">\(J_2\)</span> terms to zero in our tests to keep the comparison the same with our unperturbed two-body setup, resulting in <a href="#eq-ROE_stm" class="quarto-xref">Equation&nbsp;9</a>.</p>
 <p><span id="eq-ROE_stm"><span class="math display">\[
-\mathbf{\Phi}_{ROE}(t) = \begin{bmatrix}
+\mathbf{\Phi}_\text{ROE}(t) = \begin{bmatrix}
 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
 -\frac{3}{2}nt &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\
@@ -261,9 +261,9 @@ Figure&nbsp;4: Chief-Deputy Formation Initial Conditions. <em>Diagram generated 
 </figcaption>
 </figure>
 </div>
-<p>SSAPy outputs each spacecraft’s position and velocity in the ECI frame along with the classical orbital elements. Using the RIC basis vectors defined in <a href="#eq-Radial" class="quarto-xref">Equation&nbsp;2</a>–<a href="#eq-IN" class="quarto-xref">Equation&nbsp;4</a>, we construct a direction cosine matrix <span class="math inline">\(\mathbf{C}_{ECI \to RIC} = [\mathbf{\hat{R}},\, \mathbf{\hat{I}},\, \mathbf{\hat{C}}]^T\)</span> to convert relative position into the RIC frame, and apply the Transport Theorem (subtracting <span class="math inline">\(\boldsymbol{\omega}_{RIC} \times \delta\mathbf{r}_{RIC}\)</span>, where <span class="math inline">\(\boldsymbol{\omega}_{RIC} = [0,\, 0,\, n]^T\)</span>) to convert relative velocity into the rotating frame. To convert into ROEs, we directly evaluate the nonlinear definitions in <a href="#eq-ROE" class="quarto-xref">Equation&nbsp;7</a> and <a href="#eq-dim_roe" class="quarto-xref">Equation&nbsp;8</a>.</p>
+<p>SSAPy outputs each spacecraft’s position and velocity in the ECI frame along with the classical orbital elements. Using the RIC basis vectors defined in <a href="#eq-Radial" class="quarto-xref">Equation&nbsp;2</a>–<a href="#eq-IN" class="quarto-xref">Equation&nbsp;4</a>, we construct a direction cosine matrix <span class="math inline">\(\mathbf{C}_\text{ECI \to RIC} = [\mathbf{\hat{R}},\, \mathbf{\hat{I}},\, \mathbf{\hat{C}}]^T\)</span> to convert relative position into the RIC frame, and apply the Transport Theorem (subtracting <span class="math inline">\(\boldsymbol{\omega}_\text{RIC} \times \delta\mathbf{r}_\text{RIC}\)</span>, where <span class="math inline">\(\boldsymbol{\omega}_\text{RIC} = [0,\, 0,\, n]^T\)</span>) to convert relative velocity into the rotating frame. To convert into ROEs, we directly evaluate the nonlinear definitions in <a href="#eq-ROE" class="quarto-xref">Equation&nbsp;7</a> and <a href="#eq-dim_roe" class="quarto-xref">Equation&nbsp;8</a>.</p>
 <p>Another set of functions will be created to solve for the necessary STMs in order to propagate the covariance forward in time, representing the linear covariance propagation. The uncertainty in this simulation is modeled as carrier-phase differential GPS (RTK) sensor noise, with position variances derived from the JAVAD TR-2S LEO specification sheet<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> at a 1 km<br>
-baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm and horizontal error of 0.9 cm split equally between in-track and cross-track, giving <span class="math inline">\(\approx 6.4\text{ mm}\)</span> per axis), paired with representative millimeter-per-second velocity uncertainties 4.0 mm/s radial and ~1.06 mm/s in-track/cross-track). <a href="#eq-P_RTN" class="quarto-xref">Equation&nbsp;11</a> shows the resulting initial covariance matrix <span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span>, with the upper-left <span class="math inline">\(3 \times 3\)</span> position block in <span class="math inline">\(\text{m}^2\)</span> and the lower-right <span class="math inline">\(3 \times 3\)</span> velocity block in <span class="math inline">\(\text{m}^2/\text{s}^2\)</span>.</p>
+baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm and horizontal error of 0.9 cm split equally in variance between in-track and cross-track, giving ~6.4 mm per axis), paired with representative millimeter-per-second velocity uncertainties (4.0 mm/s radial and ~1.06 mm/s in-track/cross-track). <a href="#eq-P_RTN" class="quarto-xref">Equation&nbsp;11</a> shows the resulting initial covariance matrix <span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span>, with the upper-left <span class="math inline">\(3 \times 3\)</span> position block in <span class="math inline">\(\text{m}^2\)</span> and the lower-right <span class="math inline">\(3 \times 3\)</span> velocity block in <span class="math inline">\(\text{m}^2/\text{s}^2\)</span>.</p>
 <p><span id="eq-P_RTN"><span class="math display">\[
 \mathbf{P}_{0,\text{RIC}} =
 \begin{bmatrix}
@@ -275,9 +275,9 @@ baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm an
 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1.125 \times 10^{-6}
 \end{bmatrix}
 \tag{11}\]</span></span></p>
-<p>Converting the covariance matrix from the RIC frame into relative orbital elements requires a first-order <strong>linear</strong> mapping matrix (Jacobian) between both representations, labeled as <span class="math inline">\(\mathbf{M}_{RIC \to ROE}\)</span>. In his work, D’Amico presents this matrix for a circular Chief orbit as:<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Converting the covariance matrix from the RIC frame into relative orbital elements requires a first-order <strong>linear</strong> mapping matrix (Jacobian) between both representations, labeled as <span class="math inline">\(\mathbf{M}_\text{RIC \to ROE}\)</span>. In his work, D’Amico presents this matrix for a circular Chief orbit as:<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 <p><span id="eq-map_mat"><span class="math display">\[
-\mathbf{M}_{RIC \to ROE}(u_c) = \begin{bmatrix}
+\mathbf{M}_\text{RIC \to ROE}(u_c) = \begin{bmatrix}
 4 &amp; 0 &amp; 0 &amp; 0 &amp; \frac{2}{n} &amp; 0 \\
 0 &amp; 1 &amp; 0 &amp; -\frac{2}{n} &amp; 0 &amp; 0 \\
 3\cos u_c &amp; 0 &amp; 0 &amp; \frac{1}{n}\sin u_c &amp; \frac{2}{n}\cos u_c &amp; 0 \\
@@ -288,7 +288,7 @@ baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm an
 \tag{12}\]</span></span></p>
 <p>This linear mapping matrix is then used in <a href="#eq-map" class="quarto-xref">Equation&nbsp;13</a> to transform <span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span> into <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span>:</p>
 <p><span id="eq-map"><span class="math display">\[
-\mathbf{P}_{0,\text{ROE}} = \mathbf{M}_{RIC \to ROE}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_{RIC \to ROE}(u_{0,c})^T
+\mathbf{P}_{0,\text{ROE}} = \mathbf{M}_\text{RIC \to ROE}(u_{0,c})\,\mathbf{P}_{0,\text{RIC}}\,\mathbf{M}_\text{RIC \to ROE}(u_{0,c})^T
 \tag{13}\]</span></span></p>
 <p>Evaluating <a href="#eq-map" class="quarto-xref">Equation&nbsp;13</a> at the Chief’s initial argument of latitude (<span class="math inline">\(u_{0,c} = 0\)</span>) gives <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span> in <span class="math inline">\(\text{m}^2\)</span>:</p>
 <p><span id="eq-P_ROE"><span class="math display">\[
@@ -302,7 +302,7 @@ baseline (<span class="math inline">\(1\sigma\)</span> radial error of 1.6 cm an
 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 4.050 \times 10^{-5}
 \end{bmatrix}
 \tag{14}\]</span></span></p>
-<p>Initializing <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span> directly from <span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span> allows both linear propagators and the Monte Carlo truth model to start from approximately equivalent physical uncertainty distributions rather than two unrelated error distributions. Because the initial position errors (<span class="math inline">\(\sim 10^{-9}\)</span> of <span class="math inline">\(a_c\)</span>), velocity-induced ROE uncertainties (<span class="math inline">\(\sim 10^{-6}\)</span> of <span class="math inline">\(a_c\)</span>), and 1 km nominal separation (<span class="math inline">\(\sim 1.5 \times 10^{-4}\text{ rad}\)</span>) are all very small, the first-order Jacobian mapping provides a close approximation at <span class="math inline">\(t_0\)</span>. Notice that <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span> in <a href="#eq-P_ROE" class="quarto-xref">Equation&nbsp;14</a> is intentionally non-diagonal: at <span class="math inline">\(u_{0,c} = 0\)</span>, radial position (<span class="math inline">\(x\)</span>) and in-track velocity (<span class="math inline">\(\dot{y}\)</span>) errors simultaneously perturb both the semi-major axis (<span class="math inline">\(a_c\delta a\)</span>) and the eccentricity vector (<span class="math inline">\(a_c\delta e_x\)</span>), while radial velocity (<span class="math inline">\(\dot{x}\)</span>) errors simultaneously perturb both <span class="math inline">\(a_c\delta\lambda\)</span> and <span class="math inline">\(a_c\delta e_y\)</span>, creating strong physical cross-correlations between the orbital elements. These correlations arise because the Jacobian transformation maps individual RIC position and velocity errors into multiple ROE components.</p>
+<p>Initializing <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span> directly from <span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span> allows both linear propagators and the Monte Carlo truth model to start from approximately equivalent physical uncertainty distributions rather than two unrelated error distributions. Because the initial position errors (<span class="math inline">\(\sim 10^{-9}\)</span> of <span class="math inline">\(a_c\)</span>), velocity-induced ROE uncertainties (<span class="math inline">\(\sim 10^{-6}\)</span> of <span class="math inline">\(a_c\)</span>), and 1 km nominal separation (<span class="math inline">\(\sim 1.5 \times 10^{-4}\text{ rad}\)</span>) are all very small, the first-order Jacobian mapping provides a close approximation at <span class="math inline">\(t_0\)</span>. Notice that <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span> in <a href="#eq-P_ROE" class="quarto-xref">Equation&nbsp;14</a> is intentionally non-diagonal: at <span class="math inline">\(u_{0,c} = 0\)</span>, radial position (<span class="math inline">\(x\)</span>) and in-track velocity (<span class="math inline">\(\dot{y}\)</span>) errors simultaneously perturb both the semi-major axis (<span class="math inline">\(a_c\delta a\)</span>) and the eccentricity vector (<span class="math inline">\(a_c\delta e_x\)</span>), while radial velocity (<span class="math inline">\(\dot{x}\)</span>) errors simultaneously perturb both <span class="math inline">\(a_c\delta\lambda\)</span> and <span class="math inline">\(a_c\delta e_y\)</span>, creating strong physical cross-correlations between the orbital elements.</p>
 <p>The Monte Carlo simulation samples <span class="math inline">\(N = 500\)</span> initial Deputy states in ROE space from the distribution <span class="math inline">\(\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})\)</span> (which, given these small initial error and separation scales, represents virtually the same Gaussian cloud in RIC). We convert each sample <strong>nonlinearly</strong> into classical orbital elements and inertial position and velocity <span class="math inline">\((\mathbf{r}, \mathbf{v})\)</span>, then propagate them forward in time using the nonlinear truth model for 100 orbits. Once propagated, we convert those same truth states <strong>nonlinearly</strong> into both the ROE representation and the RIC frame (anchored to the nominal Chief trajectory). Meanwhile, the initial covariances (<span class="math inline">\(\mathbf{P}_{0,\text{RIC}}\)</span> and <span class="math inline">\(\mathbf{P}_{0,\text{ROE}}\)</span>) are propagated forward <strong>linearly</strong> using <a href="#eq-lincov" class="quarto-xref">Equation&nbsp;1</a> with their respective STMs, centered on the propagated nominal trajectory. Using the exact same underlying nonlinear truth samples for both representations gives us a direct comparison when we overlay the linear <span class="math inline">\(3\sigma\)</span> covariance bounds on top of the Monte Carlo results to see how well each linear propagator captures the final spread.</p>
 </section>
 <section id="results" class="level2">
@@ -340,7 +340,7 @@ Figure&nbsp;7: ROE Dispersion Over 100 Orbits.
 </figcaption>
 </figure>
 </div>
-<p>Earlier we discussed how a Semi-Major Axis offset will result in an In-Track drift when using ROEs; this is exactly what we see in this figure. Over the 100 orbits, a clear negative correlation develops between the relative Semi-Major Axis (<span class="math inline">\(a_c \delta a\)</span>) and the relative mean longitude <span class="math inline">\(a_c \delta \lambda\)</span>—a larger semi-major axis slows the Deputy’s mean motion, causing it to drift behind the Chief. Unlike in the RIC frame, the distribution remains well approximated by a Gaussian distribution throughout the simulation, and linear covariance propagation in this framework accurately captures the Monte Carlo dispersion, resulting in reliable <span class="math inline">\(3\sigma\)</span> uncertainty bounds. To provide a similar view as before, <a href="#fig-roe_time" class="quarto-xref">Figure&nbsp;8</a> shows the evolution of each component.</p>
+<p>Earlier we discussed how a semi-major axis offset will result in an In-Track drift when using ROEs; this is exactly what we see in this figure. Over the 100 orbits, a clear negative correlation develops between the relative semi-major axis (<span class="math inline">\(a_c \delta a\)</span>) and the relative mean longitude (<span class="math inline">\(a_c \delta \lambda\)</span>)—a larger semi-major axis slows the Deputy’s mean motion, causing it to drift behind the Chief. Unlike in the RIC frame, the distribution remains well approximated by a Gaussian distribution throughout the simulation, and linear covariance propagation in this framework accurately captures the Monte Carlo dispersion, resulting in reliable <span class="math inline">\(3\sigma\)</span> uncertainty bounds. To provide a similar view as before, <a href="#fig-roe_time" class="quarto-xref">Figure&nbsp;8</a> shows the evolution of each component.</p>
 <div id="fig-roe_time" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-roe_time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -373,11 +373,11 @@ Figure&nbsp;9: Radial/In-Track Dispersion Over 100 Orbits (10 m Initial Separati
 <img src="images/containment_3.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-containment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Linear model accuracy.
+Figure&nbsp;10: 6D Mahalanobis Containment Accuracy Over 100 Orbits.
 </figcaption>
 </figure>
 </div>
-<p>Notice how the CW (RIC) containment drops much earlier here than the banana shape appears in <a href="#fig-ric_gif" class="quarto-xref">Figure&nbsp;5</a> and <a href="#fig-ric_2" class="quarto-xref">Figure&nbsp;9</a>. This is because <a href="#fig-containment" class="quarto-xref">Figure&nbsp;10</a> evaluates the full 6-dimensional state (including velocity states and tight cross-correlations) rather than just the 2-dimensional position projections in the other figures.</p>
+<p>Notice how the CW (RIC) containment drops much earlier here than the banana shape appears in <a href="#fig-ric_gif" class="quarto-xref">Figure&nbsp;5</a> and <a href="#fig-ric_2" class="quarto-xref">Figure&nbsp;9</a>. This is because <a href="#fig-containment" class="quarto-xref">Figure&nbsp;10</a> evaluates the full 6D state (including velocity states and tight cross-correlations) rather than just the 2D position projections in the other figures.</p>
 <p>Relative Orbital Elements handle linear propagation much better because their parameterization aligns directly with the geometry of an orbit rather than a rotating Cartesian frame. In Cartesian RIC, the In-Track axis <span class="math inline">\(\mathbf{\hat{I}}\)</span> represents the instantaneous tangential direction of the Chief satellite’s orbit and rotates with the RIC frame. As a result, the Deputy’s true relative trajectory curves as it drifts along the orbit, while the linearly propagated <span class="math inline">\(3\sigma\)</span> ellipse remains straight. In ROEs, <span class="math inline">\(a_c \delta \lambda\)</span> measures arc length along the curved orbit, so orbital curvature is built directly into the coordinate system rather than showing up as a nonlinear error.</p>
 <p>Let’s now look at the terms found in <a href="#eq-ROE_stm" class="quarto-xref">Equation&nbsp;9</a>. Earlier, we discussed how the elements of <span class="math inline">\(\mathbf{\Phi}_{ROE}\)</span> are either static or drifting In-Track at a constant rate. The drift term <span class="math inline">\((\mathbf{\Phi}_{ROE})_{2,1} = -\frac{3}{2}nt\)</span> can be understood by looking into Kepler’s third law, which says that a spacecraft’s orbital period <span class="math inline">\(T\)</span> scales with its semi-major axis according to:</p>
 <p><span id="eq-kepler"><span class="math display">\[
@@ -404,8 +404,8 @@ Figure&nbsp;10: Linear model accuracy.
 <ol>
 <li id="fn1"><p>Clohessy, W. H., &amp; Wiltshire, R. S. (1960). Terminal Guidance System for Satellite Rendezvous. <em>Journal of the Aerospace Sciences</em>, 27(9), 653–658. <a href="https://doi.org/10.2514/8.8704" class="uri">https://doi.org/10.2514/8.8704</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>D’Amico, S. (2010). <em>Autonomous Formation Flying in Low Earth Orbit</em> [Ph.D.&nbsp;thesis, Delft University of Technology].<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Koenig, A. W., Guffanti, T., &amp; D’Amico, S. (2017). New state transition matrices for spacecraft relative motion in perturbed orbits. <em>Journal of Guidance, Control, and Dynamics</em>, 40(7), 1749–1768. <a href="https://doi.org/10.2514/1.G002409" class="uri">https://doi.org/10.2514/1.G002409</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>JAVAD GNSS Inc.&nbsp;<em>TR-2S LEO OEM GNSS Board Datasheet</em>. <a href="https://download.javad.com/sheets/TR-2S_LEO_Datasheet_250513.pdf">https://download.javad.com/sheets/TR-2S_LEO_Datasheet_250513.pdf</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Koenig, A. W., Guffanti, T., &amp; D’Amico, S. (2017). New State Transition Matrices for Spacecraft Relative Motion in Perturbed Orbits. <em>Journal of Guidance, Control, and Dynamics</em>, 40(7), 1749–1768. <a href="https://doi.org/10.2514/1.G002409" class="uri">https://doi.org/10.2514/1.G002409</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>JAVAD GNSS Inc.&nbsp;<em>TR-2S LEO OEM GNSS Board Datasheet</em>. <a href="https://download.javad.com/sheets/TR-2S_LEO_Datasheet_250513.pdf" class="uri">https://download.javad.com/sheets/TR-2S_LEO_Datasheet_250513.pdf</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>D’Amico, S. (2005). <em>Relative Orbital Elements as Integration Constants of Hill’s Equations</em> (Technical Note TN 05-08). German Aerospace Center (DLR) / German Space Operations Center (GSOC).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main>
@@ -888,7 +888,7 @@ Figure&nbsp;10: Linear model accuracy.
   </script>
 </div> <!-- /content -->
 <div id="ai-note" class="text-muted mt-4 pt-3 border-top" style="font-size: 0.85em; opacity: 0.8;">
-  <p><strong>Note on AI Use:</strong> Gemini was used to generate the conceptual diagrams (Figures 1-4) and to assist with formatting the blog structure.</p>
+  <p><strong>Note on AI Use:</strong> Gemini was used to generate the conceptual diagrams (Figures 1--4) and to assist with formatting the blog structure.</p>
 </div>
 <script>
   const aiNote = document.getElementById("ai-note");

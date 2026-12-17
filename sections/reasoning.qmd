@@ -16,10 +16,10 @@ To quantify how accurately each model bounds the true uncertainty over time, we 
 $d_M^2 = (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})^T \mathbf{P}^{-1} (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})$, for each Monte Carlo sample after every orbit. For a true 6D Gaussian distribution, $d_M^2$ follows a chi-squared distribution with 6 degrees of freedom ($\chi_6^2$), so roughly $99.7\%$ of the samples should fall inside the corresponding 6D confidence ellipsoid ($d_M^2 \le \chi^2_{6,\,0.997} \approx 19.80$, matching the 1D $3\sigma$ probability). 
 To isolate covariance distortion from mean-propagation error, we evaluate deviations relative to the nonlinear nominal trajectory ($\bar{\mathbf{X}} = \bar{\mathbf{X}}_{\text{true}}$). @fig-containment shows that the ROE framework holds steady near the theoretical $99.7\%$ bound over the 100-orbit window for both a 10 m and 1 km separation (with minor finite-sample fluctuations expected since $N = 500$ predicts only $\sim 1.5$ outliers), while the CW (RIC) framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
 
-![Linear model accuracy.](images/containment_3.png){#fig-containment width="80%" fig-align="center"}
+![6D Mahalanobis Containment Accuracy Over 100 Orbits.](images/containment_3.png){#fig-containment width="80%" fig-align="center"}
 
 Notice how the CW (RIC) containment drops much earlier here than the banana shape appears in @fig-ric_gif and @fig-ric_2. This is because 
-@fig-containment evaluates the full 6-dimensional state (including velocity states and tight cross-correlations) rather than just the 2-dimensional position projections in the other figures.
+@fig-containment evaluates the full 6D state (including velocity states and tight cross-correlations) rather than just the 2D position projections in the other figures.
 
 Relative Orbital Elements handle linear propagation much better because their parameterization aligns directly with the geometry of an orbit rather than a rotating Cartesian frame. In Cartesian 
 RIC, the In-Track axis $\mathbf{\hat{I}}$ represents the instantaneous tangential direction of the Chief satellite's orbit and rotates with the RIC frame. As a result, the Deputy's true relative trajectory curves as it drifts along the orbit, 

@@ -10,7 +10,7 @@ format:
     include-after-body:
       text: |
         <div id="ai-note" class="text-muted mt-4 pt-3 border-top" style="font-size: 0.85em; opacity: 0.8;">
-          <p><strong>Note on AI Use:</strong> Gemini was used to generate the conceptual diagrams (Figures 1-4) and to assist with formatting the blog structure.</p>
+          <p><strong>Note on AI Use:</strong> Gemini was used to generate the conceptual diagrams (Figures 1--4) and to assist with formatting the blog structure.</p>
         </div>
         <script>
           const aiNote = document.getElementById("ai-note");
@@ -36,7 +36,7 @@ format:
 ::: {style="color: #777; font-size: 0.9em; margin-top: 2rem; line-height: 1.7;"}
 [^1]: Clohessy, W. H., & Wiltshire, R. S. (1960). Terminal Guidance System for Satellite Rendezvous. *Journal of the Aerospace Sciences*, 27(9), 653–658. <https://doi.org/10.2514/8.8704>
 [^2]: D’Amico, S. (2010). *Autonomous Formation Flying in Low Earth Orbit* [Ph.D. thesis, Delft University of Technology].
-[^3]: Koenig, A. W., Guffanti, T., & D’Amico, S. (2017). New state transition matrices for spacecraft relative motion in perturbed orbits. *Journal of Guidance, Control, and Dynamics*, 40(7), 1749–1768. <https://doi.org/10.2514/1.G002409>
+[^3]: Koenig, A. W., Guffanti, T., & D’Amico, S. (2017). New State Transition Matrices for Spacecraft Relative Motion in Perturbed Orbits. *Journal of Guidance, Control, and Dynamics*, 40(7), 1749–1768. <https://doi.org/10.2514/1.G002409>
 [^4]: D’Amico, S. (2005). *Relative Orbital Elements as Integration Constants of Hill’s Equations* (Technical Note TN 05-08). German Aerospace Center (DLR) / German Space Operations Center (GSOC).
-[^5]: JAVAD GNSS Inc. *TR-2S LEO OEM GNSS Board Datasheet*. [https://download.javad.com/sheets/TR-2S_LEO_Datasheet_250513.pdf](https://download.javad.com/sheets/TR-2S_LEO_Datasheet_250513.pdf)
+[^5]: JAVAD GNSS Inc. *TR-2S LEO OEM GNSS Board Datasheet*. <https://download.javad.com/sheets/TR-2S_LEO_Datasheet_250513.pdf>
 :::
