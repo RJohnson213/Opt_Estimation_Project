@@ -73,9 +73,9 @@ velocity-induced ROE uncertainties ($\sim 10^{-6}$ of $a_c$), and 1 km nominal s
 radial position ($x$) and in-track velocity ($\dot{y}$) errors simultaneously perturb both the semi-major axis ($a_c\delta a$) and the eccentricity vector ($a_c\delta e_x$), while radial velocity ($\dot{x}$) errors simultaneously perturb both $a_c\delta\lambda$ and $a_c\delta e_y$, creating strong physical cross-correlations between the orbital elements. 
 
 The Monte Carlo simulation samples $N = 500$ initial Deputy states in ROE space from the distribution $\mathbf{X}_{0,\text{ROE}} \sim \mathcal{N}(\bar{\mathbf{X}}_{0,\text{ROE}}, \mathbf{P}_{0,\text{ROE}})$ (which, given these small initial error and separation scales, represents virtually the same Gaussian cloud in RIC). 
-We convert each sample **nonlinearly** into classical orbital elements and inertial position and velocity $(\mathbf{r}, \mathbf{v})$, then propagate them forward in time using the nonlinear truth model for 100 orbits. Once propagated, 
-we convert those same truth states **nonlinearly** into both the ROE representation and the RIC frame (anchored to the nominal Chief trajectory). Meanwhile, the initial 
-covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) are propagated forward **linearly** using @eq-lincov with their respective STMs, centered on the propagated nominal trajectory. Using the exact same underlying nonlinear truth samples for 
+We convert each sample into classical orbital elements and inertial position and velocity $(\mathbf{r}, \mathbf{v})$ using the exact nonlinear transformations, then propagate them forward in time using the nonlinear truth model for 100 orbits. Once propagated, we map those same inertial truth states directly into the RIC 
+frame (via $\mathbf{C}_{\text{ECI} \to \text{RIC}}$ and the Transport Theorem) and nonlinearly into the ROE representation via @eq-ROE and @eq-dim_roe—avoiding any linearized state-mapping approximations. Meanwhile, the initial covariances ($\mathbf{P}_{0,\text{RIC}}$ and $\mathbf{P}_{0,\text{ROE}}$) are propagated forward 
+linearly using @eq-lincov with their respective STMs, centered on the propagated nominal trajectory. Using the exact same underlying nonlinear truth samples for 
 both representations gives us a direct comparison when we overlay the linear $3\sigma$ covariance bounds on top of the Monte Carlo results to see how well each linear propagator captures the final spread.
 
 
