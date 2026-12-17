@@ -1,6 +1,6 @@
 ## Results
 
-Let's jump straight to the most revealing plot showing how linear covariance propagation fails in the RIC frame. To expose the secular nonlinearity cleanly without once-per-orbit oscillations hiding the trend, @fig-ric_gif samples the dispersion at every full orbital period ($t = kT$).
+Let's jump straight to the most revealing plot showing how linear covariance propagation fails in the RIC frame. To expose the secular nonlinearity cleanly without once-per-orbit oscillations hiding the trend, @fig-ric_gif samples the dispersion at integer orbital periods ($t = kT$).
 
 ![Radial/In-Track Dispersion Over 100 Orbits.](images/ric_frame_propagation_animation.gif){#fig-ric_gif width="80%" fig-align="center"}
 
