@@ -12,9 +12,11 @@ Because the Deputy starts much closer to the Chief's linearization point, we can
 
 ![Radial/In-Track Dispersion Over 100 Orbits (10 m Initial Separation).](images/ric_frame_2gif.gif){#fig-ric_2 width="80%" fig-align="center"}
 
-To quantify how accurately each model bounds the true uncertainty over time, we calculate the squared Mahalanobis distance, 
-$d_M^2 = (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})^T \mathbf{P}^{-1} (\mathbf{X}_{\text{true}} - \bar{\mathbf{X}})$, for each Monte Carlo sample after every orbit. For a true 6D Gaussian distribution, $d_M^2$ follows a chi-squared distribution with 6 degrees of freedom ($\chi_6^2$), so roughly $99.7\%$ of the samples should fall inside the corresponding 6D confidence ellipsoid ($d_M^2 \le \chi^2_{6,\,0.997} \approx 19.80$, matching the 1D $3\sigma$ probability). 
-To isolate covariance distortion from mean-propagation error, we evaluate deviations relative to the nonlinear nominal trajectory ($\bar{\mathbf{X}} = \bar{\mathbf{X}}_{\text{true}}$). @fig-containment shows that the ROE framework holds steady near the theoretical $99.7\%$ bound over the 100-orbit window for both a 10 m and 1 km separation (with minor finite-sample fluctuations expected since $N = 500$ predicts only $\sim 1.5$ outliers), while the CW (RIC) framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
+To quantify how accurately each model bounds the true uncertainty over time, we calculate the squared Mahalanobis distance, $d_{M,i}^2 = (\mathbf{X}_i - \bar{\mathbf{X}})^T \mathbf{P}^{-1} (\mathbf{X}_i - \bar{\mathbf{X}})$, 
+for each nonlinearly propagated Monte Carlo sample $\mathbf{X}_i$ against the linearly propagated covariance $\mathbf{P}$ at each evaluated orbit. For a true 6D Gaussian distribution, $d_{M,i}^2$ follows a chi-squared distribution with 6 degrees of freedom ($\chi_6^2$), 
+so $99.73\%$ of the samples should fall inside the corresponding 6D confidence ellipsoid ($d_{M,i}^2 \le \chi_{6,\,0.9973}^2 \approx 20.06$, matching the exact 1D $3\sigma$ probability). To isolate covariance distortion from mean-propagation error, we evaluate deviations relative 
+to the nonlinear nominal trajectory ($\bar{\mathbf{X}} = \bar{\mathbf{X}}_{\text{true}}$). @fig-containment shows that the ROE framework holds steady near the theoretical $99.73\%$ bound over the 100-orbit window for both a 10 m and 1 km separation (with minor finite-sample fluctuations 
+expected since $N = 500$ predicts only $\sim 1.4$ outliers), while the CW (RIC) framework rapidly drops as the nonlinear cloud curves outside the linear ellipsoid.
 
 ![6D Mahalanobis Containment Accuracy Over 100 Orbits.](images/containment_3.png){#fig-containment width="80%" fig-align="center"}
 

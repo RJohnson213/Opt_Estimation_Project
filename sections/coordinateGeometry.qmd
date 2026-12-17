@@ -39,7 +39,7 @@ $$
 
 where $x$ represents the Radial displacement, $y$ the In-Track displacement, and $z$ the Cross-Track displacement. Under the assumptions that 
 the Chief satellite is in a circular orbit ($e_c = 0$), and the Deputy is close enough that $\|\delta \mathbf{r}\| \ll \|\mathbf{r}_c\|$, 
-the relative motion is governed by the linearized Clohessy-Wiltshire (CW) equations of motion:[^1]
+the relative motion is governed by the linearized CW equations of motion:[^1]
 
 $$
 \begin{aligned}
@@ -101,7 +101,7 @@ $$
   \end{bmatrix}
 $${#eq-ROE}
 
-where the subscript $d$ denotes the Deputy, $u = M + \omega$ is the mean argument of latitude with mean anomaly $M$ (equivalent to $\nu$ in a circular orbit), and $e_x = e\cos\omega$ and $e_y = e\sin\omega$ are the components of the eccentricity vector in the orbital plane.
+Where the subscript $d$ denotes the Deputy, $u = M + \omega$ is the mean argument of latitude (with mean anomaly $M$, equal to the true argument of latitude $\nu + \omega$ in a circular orbit), and $e_x = e\cos\omega$ and $e_y = e\sin\omega$ are the components of the eccentricity vector in the orbital plane. Because $\omega$ and $M$ are individually undefined for a circular orbit ($e = 0$), combining them into $u$—measured from the ascending node—and using $(e_x, e_y)$ avoids the circular-orbit singularity, making this a quasi-nonsingular element set (well-defined as long as $i_c \neq 0$).
 D'Amico takes this approach one step farther by dimensionalizing these elements by $a_c$.
 
 $$
